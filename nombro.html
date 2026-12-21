@@ -1,0 +1,8209 @@
+<!DOCTYPE html>
+<html lang="eo">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<title>Takso de la nombro de Esperanto-parolantoj</title>
+
+<style>
+
+:root {
+    --green: #17683f;
+    --dark: #10482e;
+    --light: #e6f4eb;
+    --bg: #f0f4f1;
+    --border: #c8d7cd;
+    --text: #24372b;
+    --muted: #5d7063;
+    --blue: #285c83;
+    --yellow: #fff4d6;
+    --red: #a52c2c;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+}
+
+main {
+    max-width: 1450px;
+    margin: auto;
+}
+
+header {
+    background: var(--dark);
+    color: white;
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 18px;
+}
+
+header h1 {
+    margin: 0 0 10px;
+    font-size: 28px;
+}
+
+header p {
+    margin: 4px 0;
+}
+
+section, details {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 18px;
+    padding: 20px;
+}
+
+h2 {
+    color: var(--dark);
+    font-size: 22px;
+    margin-top: 0;
+}
+
+h3 {
+    color: var(--green);
+    font-size: 18px;
+    margin-top: 25px;
+}
+
+summary {
+    color: var(--dark);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+label {
+    font-weight: bold;
+}
+
+input, select, button {
+    font: inherit;
+}
+
+input[type="text"], select {
+    padding: 8px;
+    border: 1px solid #a5b8ab;
+    border-radius: 5px;
+    color: var(--text);
+    background: white;
+    max-width: 100%;
+}
+
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--green);
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+input:focus, select:focus {
+    outline: 2px solid #69b68c;
+    outline-offset: 1px;
+}
+
+input:disabled {
+    background: #edf0ed;
+}
+
+button {
+    background: var(--green);
+    color: white;
+    border: 0;
+    border-radius: 6px;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 4px 4px 4px 0;
+}
+
+button:hover {
+    background: var(--dark);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+button.secondary {
+    background: #506d5c;
+}
+
+button.danger {
+    background: #923939;
+}
+
+button.mainbutton {
+    padding: 15px 28px;
+    font-size: 19px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.tablebox {
+    overflow-x: auto;
+    margin: 14px 0;
+}
+
+.scrolltable {
+    max-height: 560px;
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin: 14px 0;
+}
+
+.scrolltable thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+th, td {
+    border: 1px solid var(--border);
+    padding: 8px;
+    text-align: right;
+    vertical-align: middle;
+}
+
+th {
+    color: var(--dark);
+    background: var(--light);
+}
+
+th:first-child, td:first-child {
+    text-align: left;
+}
+
+tr:nth-child(even) td {
+    background: #f7faf8;
+}
+
+tr:hover td {
+    background: #edf7ef;
+}
+
+td input.num {
+    width: 94px;
+    text-align: right;
+    padding: 6px;
+}
+
+td input.countryname {
+    width: 235px;
+}
+
+td input.sourcename {
+    width: 190px;
+}
+
+td input.pop {
+    width: 95px;
+    text-align: right;
+}
+
+td input::placeholder {
+    color: #a7b5ac;
+}
+
+.small {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.info, .notice, .success, .error {
+    margin: 15px 0;
+    padding: 14px;
+    border-radius: 5px;
+}
+
+.info {
+    background: #edf4fa;
+    border-left: 5px solid var(--blue);
+}
+
+.notice {
+    background: var(--yellow);
+    border-left: 5px solid #d3a53c;
+}
+
+.success {
+    background: var(--light);
+    border-left: 5px solid var(--green);
+}
+
+.error {
+    background: #ffe9e9;
+    color: var(--red);
+    border-left: 5px solid var(--red);
+}
+
+.formula {
+    font-family: "Courier New", monospace;
+    font-size: 16px;
+    background: #f1f4f2;
+    padding: 14px;
+    border-radius: 5px;
+    overflow-x: auto;
+    margin: 10px 0;
+    white-space: pre-wrap;
+}
+
+.result {
+    background: var(--light);
+    border: 2px solid var(--green);
+    padding: 24px;
+    text-align: center;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.big {
+    font-size: clamp(36px, 7vw, 66px);
+    line-height: 1.3;
+    color: var(--dark);
+    font-weight: bold;
+}
+
+.inactive {
+    opacity: 0.56;
+}
+
+.calibration {
+    background: #e2f6e8 !important;
+    font-weight: bold;
+}
+
+#status {
+    color: var(--green);
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+#progress {
+    width: 100%;
+    margin-top: 14px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.stat {
+    padding: 15px;
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    font-size: 25px;
+    color: var(--dark);
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 15px;
+}
+
+@media (max-width: 650px) {
+    body {
+        padding: 7px;
+    }
+
+    section, details {
+        padding: 12px;
+    }
+
+    header {
+        padding: 18px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+        padding: 0;
+        font-size: 10pt;
+    }
+
+    .noprint, button, #status, #progress {
+        display: none !important;
+    }
+
+    header {
+        background: white;
+        color: black;
+        border: 1px solid black;
+    }
+
+    table {
+        font-size: 8pt;
+    }
+
+    th, td {
+        padding: 4px;
+    }
+
+    .scrolltable, .tablebox {
+        max-height: none;
+        overflow: visible;
+    }
+
+    .scrolltable thead th {
+        position: static;
+    }
+
+    input {
+        border: none !important;
+    }
+
+    tr {
+        break-inside: avoid;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<main>
+
+<header>
+
+<h1>Takso de la nombro de Esperanto-parolantoj</h1>
+
+<p>
+Statistika kalkulilo surbaze de &ndash; interalie &ndash; <a href="https://svendvnielsen.wordpress.com/2016/12/18/la-frekvenco-de-esperantistoj-en-ciuj-landoj/" target="_blank"><font color="#FFFF00">modelo
+de Svend Vendelbo Nielsen</font></a>
+</p>
+
+</header>
+
+<section>
+
+<h2>1. Celo de la kalkulado</h2>
+
+<p>
+La celo estas taksi la nombron de homoj en la tuta mondo,
+kiuj kapablas paroli Esperanton.
+</p>
+
+<p>
+Kiel Esperanto-parolanton oni konsideras personon,
+kiu indikus Esperanton, se oni demandus dum popola censo,
+kiujn lingvojn tiu persono kapablas paroli.
+</p>
+
+<div class="notice">
+
+<strong>Atentu!</strong>
+
+<p>
+La komencaj datumoj estas historiaj datumoj
+de la <a href="https://svendvnielsen.wordpress.com/2016/12/18/la-frekvenco-de-esperantistoj-en-ciuj-landoj/" target="_blank">esploro de Svend Vendelbo Nielsen</a> de 2016.<br>
+Nur tio, shanghi la referencan jaron, ne aktualigas la datumojn.
+</p>
+
+</div>
+
+<div class="grid">
+
+<div class="field">
+<label for="year">Referenca jaro</label>
+<input type="text" id="year" value="2016">
+</div>
+
+<div class="field">
+<label for="worldPopulation">Monda loghantaro, se konata</label>
+<input type="text" id="worldPopulation"
+       inputmode="numeric" placeholder="Nedeviga">
+</div>
+
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<strong id="numberCountries">0</strong>
+Landoj kaj teritorioj
+</div>
+
+<div class="stat">
+<strong id="numberSources">0</strong>
+Elektitaj fontoj
+</div>
+
+<div class="stat">
+<strong id="numberCalibration">0</strong>
+Elektitaj por-akordigadaj landoj kun censo
+</div>
+
+<div class="stat">
+<strong id="numberObservations">0</strong>
+Konataj observoj
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>2. Elekto de la kalkulmetodo</h2>
+
+<div class="field">
+
+<label for="method">Kiujn datumojn mi havas?</label>
+
+<select id="method">
+
+<option value="A1">
+A1 – Simpligita tutmonda modelo kun censaj datumoj
+</option>
+
+<option value="A2" selected>
+A2 – Rekonstruo de la SVN-modelo lau la R-programoj
+</option>
+
+<option value="B">
+B – Komuna membreco en du organizoj
+</option>
+
+<option value="C">
+C – Supozataj procentvaloroj de chiuj Esperanto-parolantoj en organizoj
+</option>
+
+</select>
+
+</div>
+
+<div id="methodInfo" class="info"></div>
+
+</section>
+
+<section id="sourcesSection">
+
+<h2>3. Organizoj kaj aliaj datumfontoj</h2>
+
+<p>
+Elektu la fontojn uzotajn por la kalkulado.
+</p>
+
+<div class="tablebox">
+
+<table>
+
+<thead>
+<tr>
+<th>Organizo au fonto</th>
+<th>Uzi</th>
+<th>Sumo</th>
+<th>Konataj landoj</th>
+<th>Mankantaj landoj</th>
+<th>Meznombro</th>
+<th>Alia tutmonda nombro</th>
+</tr>
+</thead>
+
+<tbody id="sourcesBody"></tbody>
+
+</table>
+
+</div>
+
+<div id="sourceTotals" class="info"></div>
+
+<button type="button" class="secondary" id="addSource">
++ Aldoni fonton
+</button>
+
+<div class="notice">
+
+<p>
+Malplena kampo signifas mankantan informon.
+La nombro 0 signifas konatan nulon.
+</p>
+
+<p>
+La meznombro de fonto estas kalkulata nur surbaze
+de tiuj landoj, por kiuj ekzistas konata valoro.
+Konataj nuloj estas inkluzivitaj.
+</p>
+
+<p>
+Por A1 kaj C vi povas enskribi alian tutmondan nombron.
+La metodo A2 uzas nur la landajn datumojn.
+</p>
+
+<p>
+En la historia artikolo estas menciitaj
+5 501 individuaj UEA-membroj kaj entute
+206 886 membrecoj en la ses fontoj.
+</p>
+
+<p>
+La sumo de la membrecoj ne estas la nombro
+de Esperanto-parolantoj. Unu persono povas aperi
+en pluraj fontoj, kaj ne chiu registrita uzanto
+nepre parolas Esperanton.
+</p>
+
+</div>
+
+</section>
+
+<section id="calibrationSection">
+
+<h2>4. Censaj datumoj kaj por-akordigadaj landoj</h2>
+
+<p>
+La elektitaj landoj servas, por determini la rilaton
+inter la modelaj nombroj kaj la censaj nombroj.
+</p>
+
+<div class="tablebox">
+
+<table>
+<thead id="calibrationHead"></thead>
+<tbody id="calibrationBody"></tbody>
+</table>
+
+</div>
+
+<div class="info">
+
+<p>
+Nielsen uzis Estonujon, Litovujon,
+Nov-Zelandon kaj Rusujon.
+</p>
+
+<p>
+Hungarujo ne estis uzata por la originala akordigado,
+char la censa nombro estis nekutime granda kompare
+kun la membrokvantoj de la Esperanto-organizoj.
+</p>
+
+<p>
+Vi povas elekti ankau Hungarujon kaj kontroli
+la influon de tiu elekto.
+</p>
+
+<p>
+Por Kanado la historiaj membrokvantoj estas konataj,
+sed en la komenca datumaro mankas komparebla
+censa nombro.
+</p>
+
+</div>
+
+<div class="grid noprint">
+
+<div class="field">
+<label for="extraCalibration">Aldoni por-akordigadan landon</label>
+<select id="extraCalibration"></select>
+</div>
+
+<div class="field">
+<label>&nbsp;</label>
+<button type="button" class="secondary" id="addCalibration">
+Aldoni al la por-akordigadaj landoj
+</button>
+</div>
+
+</div>
+
+<p class="small">
+La membrodatumoj en chi tiu tabelo kaj en la kompleta
+landotabelo estas reciproke ligitaj.
+</p>
+
+</section>
+
+<section id="countrySection">
+
+<h2>5. Kompleta landa datumaro</h2>
+
+<details id="countryDetails">
+
+<summary>Montri kaj redakti la landajn datumojn</summary>
+
+<p>
+La historia datumaro enhavas 175 landojn kaj teritoriojn.
+La loghantaro estas esprimita en milionoj.
+</p>
+
+<div class="grid noprint">
+
+<div class="field">
+
+<label for="countrySearch">Serchi landon au landokodon</label>
+
+<input type="text" id="countrySearch"
+       placeholder="Ekzemple: DEU, Estonujo, BRA">
+
+</div>
+
+<div class="field">
+
+<label for="countryFilter">Filtri la tabelon</label>
+
+<select id="countryFilter">
+
+<option value="all">Chiuj landoj</option>
+<option value="calibration">Nur po-akordigadaj landoj</option>
+<option value="missing">Landoj kun mankantaj datumoj</option>
+<option value="selected">Nur elektitaj por-akordigadaj landoj</option>
+
+</select>
+
+</div>
+
+</div>
+
+<p id="countryCount" class="small"></p>
+
+<div class="scrolltable">
+
+<table>
+<thead id="countryHead"></thead>
+<tbody id="countryBody"></tbody>
+</table>
+
+</div>
+
+<p class="small">
+Malplena kampo = nekonata nombro.
+Nulo = konata nombro de nul personoj.
+</p>
+
+<div class="grid noprint">
+
+<div class="field">
+<label for="newCode">Nova landokodo</label>
+<input type="text" id="newCode" placeholder="Ekzemple: XYZ">
+</div>
+
+<div class="field">
+<label for="newName">Nomo de nova lando</label>
+<input type="text" id="newName">
+</div>
+
+<div class="field">
+<label>&nbsp;</label>
+<button type="button" id="addCountry">Aldoni landon</button>
+</div>
+
+</div>
+
+</details>
+
+</section>
+
+<section id="captureSection" hidden>
+
+<h2>3. Personoj apartenantaj al du organizoj</h2>
+
+<div class="grid">
+
+<div class="field">
+<label for="captureNameA">Unua organizo</label>
+<input type="text" id="captureNameA" value="UEA">
+</div>
+
+<div class="field">
+<label for="captureNameB">Dua organizo</label>
+<input type="text" id="captureNameB" value="Pasporta Servo">
+</div>
+
+<div class="field">
+<label for="captureA">Personoj en la unua organizo</label>
+<input type="text" id="captureA" inputmode="numeric">
+</div>
+
+<div class="field">
+<label for="captureB">Personoj en la dua organizo</label>
+<input type="text" id="captureB" inputmode="numeric">
+</div>
+
+<div class="field">
+<label for="captureAB">Personoj en ambau organizoj</label>
+<input type="text" id="captureAB"
+       inputmode="numeric" placeholder="Nekonata">
+</div>
+
+</div>
+
+<div class="notice">
+
+<p>
+Se ekzemple 200 UEA-membroj estas samtempe
+gastigantoj de Pasporta Servo, enskribu 200
+en la lastan kampon.
+</p>
+
+<p>
+La metodo supozas proksimuman sendependecon
+de la du membrecoj kaj kompareblan shancon
+aperi en chiu listo.
+</p>
+
+<p>
+La nombroj en chi tiu sekcio estas sendependaj
+de postaj redaktoj de la landotabelo.
+</p>
+
+</div>
+
+</section>
+
+<section id="ratioSection" hidden>
+
+<h2>4. Supozataj procentvaloroj de chiuj Esperanto-parolantoj en organizoj</h2>
+
+<p>
+Kiom da procentoj de chiuj Esperanto-parolantoj
+estas membroj de la koncernaj organizoj?
+</p>
+
+<p>
+Ekzemple se el 100 Esperanto-parolantoj
+5 estas individuaj UEA-membroj,
+enskribu 5, kiel mezan procentvaloron.
+</p>
+
+<div class="tablebox">
+
+<table>
+
+<thead>
+<tr>
+<th>Organizo</th>
+<th>Malalta procentvaloro</th>
+<th>Meza procentvaloro</th>
+<th>Alta procentvaloro</th>
+</tr>
+</thead>
+
+<tbody id="ratioBody"></tbody>
+
+</table>
+
+</div>
+
+<div class="notice">
+
+La rezulto dependas de la supozataj procentvaloroj.
+Se la procentvaloroj estas nur hipotezoj,
+ankau la rezulto estas hipoteza.
+
+</div>
+
+</section>
+
+<section id="kappaSection">
+
+<h2>6. Agordoj de la statistika modelo</h2>
+
+<div id="originalOptions">
+
+<h3>6.1. Determino de la parametroj alfa</h3>
+
+<div class="field">
+
+<label for="alphaMode">Kiel kalkuli alfa?</label>
+
+<select id="alphaMode">
+
+<option value="means" selected>
+Lau la meznombroj – originala R-programo
+</option>
+
+<option value="sums">
+Lau la sumoj
+</option>
+
+</select>
+
+</div>
+
+<div class="info">
+
+<p>
+La originala R-programo unue kalkulas por chiu
+organizo la aritmetikan meznombron de la konataj
+landaj membrokvantoj kaj poste normaligas
+la meznombrojn tiel, ke ilia sumo egalu al 1.
+</p>
+
+<p>
+Se chiuj fontoj havas same multajn konatajn
+landajn datumojn, la du manieroj donas
+la samajn valorojn de alfa.
+</p>
+
+<p>
+Se la nombroj de konataj landoj diferencas,
+la rezultoj povas esti malsamaj.
+</p>
+
+</div>
+
+<h3>6.2. Determino de la parametroj kappa</h3>
+
+<div class="field">
+
+<label for="kappaMode">Kiel determini kappa?</label>
+
+<select id="kappaMode">
+
+<option value="original" selected>
+Automate taksi tri parametrojn lau la SVN-modelo
+</option>
+
+<option value="backup">
+Uzi la historiajn valorojn khatbackup el la R-programo
+</option>
+
+<option value="individual">
+Automate taksi apartan parametron por chiu fonto
+</option>
+
+<option value="common">
+Automate taksi unu komunan parametron sen gamma-prioro
+</option>
+
+<option value="fixed">
+Mem elekti unu komunan valoron
+</option>
+
+</select>
+
+</div>
+
+<div id="priorOptions">
+
+<p>
+
+<label>
+<input type="checkbox" id="repeatPrior" checked>
+Konsideri la gamma-distribuon unufoje por chiu fonto,
+kiel en la originala R-programo.
+</label>
+
+</p>
+
+</div>
+
+<div class="info">
+
+<p>
+En la originala modelo kvar fontoj havas
+komunan valoron de kappa:
+</p>
+
+<ul>
+<li>UEA</li>
+<li>esperantujo.directory</li>
+<li>Pasporta Servo</li>
+<li>edukado.net</li>
+</ul>
+
+<p>
+lernu.net kaj la naciaj organizoj havas
+siajn proprajn valorojn.
+</p>
+
+<p>
+Por chiu aldonita fonto la grupigita modelo
+uzas apartan kappa-parametron.
+</p>
+
+</div>
+
+<div class="tablebox">
+
+<table>
+
+<thead>
+<tr>
+<th>Historia fonto</th>
+<th>Parametro</th>
+<th>khatbackup</th>
+</tr>
+</thead>
+
+<tbody>
+<tr><td>UEA</td><td>κ₁</td><td>3,3144869</td></tr>
+<tr><td>lernu.net</td><td>κ₂</td><td>2,6375309</td></tr>
+<tr><td>esperantujo.directory</td><td>κ₁</td><td>3,3144869</td></tr>
+<tr><td>Pasporta Servo</td><td>κ₁</td><td>3,3144869</td></tr>
+<tr><td>edukado.net</td><td>κ₁</td><td>3,3144869</td></tr>
+<tr><td>Naciaj organizoj</td><td>κ₆</td><td>0,2140745</td></tr>
+</tbody>
+
+</table>
+
+</div>
+
+<h3>6.3. Determino de la landaj parametroj p</h3>
+
+<div class="field">
+
+<label for="solverMode">Elektu la nombran metodon</label>
+
+<select id="solverMode">
+
+<option value="simple" selected>
+simple_maximize – lau la originala R-programo
+</option>
+
+<option value="bisection">
+Dusekca serchado de la nulo de la derivajho
+</option>
+
+</select>
+
+</div>
+
+<div class="info">
+
+<p>
+La unua metodo reproduktas la serchan procedon
+de la dosiero simple_maximize.R.
+</p>
+
+<p>
+La dua metodo uzas la matematikan derivajhon
+de la logaritma vershajno. Ghi ordinare estas pli rapida
+kaj celas la saman maksimumon.
+</p>
+
+</div>
+
+</div>
+
+<div id="fixedKappaOptions" hidden>
+
+<div class="field">
+
+<label for="kappa">Valoro de kappa</label>
+
+<input type="text" id="kappa"
+       value="1" inputmode="decimal">
+
+</div>
+
+<p>
+Se vi ne scias, kiun valoron elekti,
+lasu komence la valoron 1.
+</p>
+
+</div>
+
+<details>
+
+<summary>Kion signifas malgranda au granda kappa?</summary>
+
+<p>
+Kappa priskribas, kiel forte la efektivaj
+membrokvantoj povas deklinighi de la atendataj nombroj.
+</p>
+
+<div class="formula">Var(X) = μ + μ² / κ
+
+Norma devio = √(μ + μ² / κ)</div>
+
+<div class="tablebox">
+
+<table>
+
+<thead>
+<tr>
+<th>Kappa</th>
+<th>Norma devio che μ = 100</th>
+</tr>
+</thead>
+
+<tbody>
+<tr><td>0,1</td><td>316,4</td></tr>
+<tr><td>0,5</td><td>141,8</td></tr>
+<tr><td>1</td><td>100,5</td></tr>
+<tr><td>5</td><td>45,8</td></tr>
+<tr><td>100</td><td>14,1</td></tr>
+<tr><td>Tre granda</td><td>Proksimume 10</td></tr>
+</tbody>
+
+</table>
+
+</div>
+
+<p>
+Malgranda kappa signifas grandan permesatan
+disperson. Granda kappa signifas pli malgrandan
+permesatan disperson.
+</p>
+
+<p>
+Tio ne signifas, ke malgranda kappa nepre
+rezultigas malgrandan nombron de Esperanto-parolantoj.
+</p>
+
+</details>
+
+</section>
+
+<section class="noprint">
+
+<h2>Kalkulado kaj konservado</h2>
+
+<button type="button" class="mainbutton" id="calculate">
+Kalkuli la tutmondan nombron de Esperanto-parolantoj
+</button>
+
+<progress id="progress" hidden></progress>
+
+<div id="status" role="status"></div>
+
+<hr>
+
+<button type="button" class="secondary" id="save">
+Konservi loke
+</button>
+
+<button type="button" class="secondary" id="load">
+Relegi lokajn datumojn
+</button>
+
+<button type="button" class="secondary" id="exportJSON">
+Eksporti JSON
+</button>
+
+<button type="button" class="secondary" id="importJSON">
+Importi JSON
+</button>
+
+<input type="file" id="file"
+       accept=".json,application/json" hidden>
+
+<button type="button" class="secondary" id="exportCSV">
+Eksporti landajn datumojn, kiel CSV
+</button>
+
+<button type="button" class="secondary" id="print">
+Presi au konservi, kiel PDF
+</button>
+
+<br><br>
+
+<button type="button" class="danger" id="clear">
+Malplenigi la nombrojn
+</button>
+
+<button type="button" class="danger" id="reset">
+Restarigi la historiajn datumojn
+</button>
+
+<p class="small">
+Chiuj kalkuloj okazas en via propra retumilo.
+Neniuj datumoj estas sendataj al servilo.
+Por fidinda konservado estas rekomendata
+la JSON-eksporto.
+</p>
+
+</section>
+
+<section id="resultsSection" hidden aria-live="polite">
+
+<h2>Rezultoj de la kalkulado</h2>
+
+<div id="results"></div>
+
+<div id="resultExports" class="noprint" hidden>
+
+<button type="button" id="exportResults">
+Eksporti la landajn rezultojn, kiel CSV
+</button>
+
+<button type="button" class="secondary" id="exportMap">
+Eksporti la mapajn valorojn, kiel CSV
+</button>
+
+</div>
+
+</section>
+
+<details>
+
+<summary>Matematika klarigo de la kvar metodoj</summary>
+
+<h3>Metodo A1</h3>
+
+<p>
+Simpligita tutmonda modelo kun censaj datumoj.
+</p>
+
+<div class="formula">μ(i,j) = X(j) × m(i) / M
+
+x(i,j) ~ NegBin(μ(i,j), κ)</div>
+
+<p>
+M estas la serchata tutmonda nombro.
+X(j) estas la tutmonda membrokvanto de organizo j.
+m(i) estas la censa nombro en lando i.
+</p>
+
+<p>
+La kalkulilo maksimumigas la vershajnon rilate al M.
+</p>
+
+<h3>Metodo A2</h3>
+
+<p>
+Rekonstruo de la modelo de Svend Vendelbo Nielsen.
+</p>
+
+<h3>Alfa lau la originala R-programo</h3>
+
+<div class="formula">n(j) = nombro de konataj landaj valoroj
+
+a(j) = sumo de konataj x(i,j) / n(j)
+
+α(j) = a(j) / sumo_j a(j)</div>
+
+<h3>Alternativa alfa lau la matematika artikolo</h3>
+
+<div class="formula">α(j) = sumo_i x(i,j) / sumo_i,j x(i,j)</div>
+
+<h3>La statistika modelo</h3>
+
+<div class="formula">N(i) = loghantaro en personoj
+
+0 ≤ p(i) ≤ 1
+
+q(i) = N(i) × p(i)
+
+μ(i,j) = q(i) × α(j)
+
+x(i,j) ~ NegBin(μ(i,j), κ(j))
+
+p(i) ~ U(0,1)
+
+κ(j) ~ Gamma(formo = 2, intenso = 2)</div>
+
+<p>
+Mankantaj observoj ne kontribuas al la vershajno.
+Konataj nuloj kontribuas al ghi.
+</p>
+
+<h3>Negativa binomiala distribuo</h3>
+
+<div class="formula">P(X = x) =
+Γ(x + κ) / [Γ(κ) × Γ(x + 1)]
+× [κ / (κ + μ)]^κ
+× [μ / (κ + μ)]^x
+
+θ = μ / (μ + κ)
+
+E(X) = μ
+
+Var(X) = μ + μ² / κ</div>
+
+<p>
+La parametro μ estas atendata nombro, ne probablo.
+Ghi do ne devas esti malpli granda ol 1.
+</p>
+
+<h3>Logaritma vershajno</h3>
+
+<div class="formula">L(i) = sumo_j ln P(x(i,j) | p(i), κ(j))
+
+L = sumo_i L(i)
+
+G(κ) = ln(4 × κ) − 2 × κ</div>
+
+<p>
+Kun la originala grupigo de la ses fontoj
+la maksimumigata esprimo estas:
+</p>
+
+<div class="formula">L + 4 × G(κ₁) + G(κ₂) + G(κ₆)</div>
+
+<p>
+Por fiksitaj valoroj de kappa la optimuma
+interna valoro de q(i) plenumas:
+</p>
+
+<div class="formula">sumo_j [
+    κ(j) × (x(i,j) − q(i) × α(j))
+    / (κ(j) + q(i) × α(j))
+] = 0</div>
+
+<p>
+La kalkulilo povas au apliki la originalan procedon
+simple_maximize au solvi chi tiun ekvacion per dusekcado.
+</p>
+
+<h3>Akordigado</h3>
+
+<div class="formula">b(i) = m(i) / q(i)
+
+b = aritmetika meznombro de la b(i)
+
+m̂(i) = b × q(i)
+
+M = sumo_i m̂(i)
+
+Denso(i) = 1 000 000 × m̂(i) / N(i)
+
+Proporcio(i) = m̂(i) / M</div>
+
+<p>
+En la R-programo la loghantaro dum la fina
+akordigado estas esprimita en milionoj.
+Tial ghia parametro scal egalas al unu miliono
+multiplikita per b.
+</p>
+
+<div class="formula">scal = 1 000 000 × b
+
+rel_eos(i) = scal × p(i)
+
+no_eos(i) = scal × p(i) × N(i)/1 000 000</div>
+
+<h3>Metodo B</h3>
+
+<div class="formula">M = (A + 1) × (B + 1) / (C + 1) − 1</div>
+
+<p>
+Tio estas la korektita taksilo de Chapman.
+C estas la nombro de personoj en ambau listoj.
+</p>
+
+<h3>Metodo C</h3>
+
+<div class="formula">μ(j) = r(j) × M
+
+X(j) ~ NegBin(μ(j), κ)</div>
+
+<p>
+r(j) estas la supozata rilatumo inter la membrokvanto
+kaj la nombro de Esperanto-parolantoj.
+</p>
+
+<h3>Limigoj</h3>
+
+<ul>
+
+<li>
+La por-akordigadaj landoj ne nepre estas reprezentaj
+por la tuta mondo.
+</li>
+
+<li>
+La censaj demandoj povas esti malsamaj.
+</li>
+
+<li>
+La samaj personoj povas aperi en pluraj fontoj.
+</li>
+
+<li>
+La modelo supozas statistikan sendependecon
+de la observoj, kiu praktike povas esti nur proksimuma.
+</li>
+
+<li>
+La rezulto povas esti tro malalta en landoj,
+en kiuj la Esperanto-organizoj estas relative malpopularaj.
+</li>
+
+<li>
+La historiaj intervaloj per bajesia ripeta specimenado
+ne estas rekalkulataj en chi tiu versio.
+</li>
+
+<li>
+La metodoj A1, B kaj C estas alternativaj metodoj
+kaj ne apartenas al la originalaj R-programoj de Nielsen.
+</li>
+
+</ul>
+
+</details>
+
+<footer>
+
+La kalkulado lau kalkulmetodo A2 bazighas sur artikolo
+&quot;<a href="https://svendvnielsen.wordpress.com/2016/12/18/la-frekvenco-de-esperantistoj-en-ciuj-landoj/" target="_blank">Frekvencoj de Esperantistoj en ĉiuj landoj</a>&quot;
+de Svend Vendelbo Nielsen, 2016-12-18.
+<br>
+<a href="https://github.com/AndreasKueck/nombro">GitHub-deponejo</a>
+<br>
+<a href="https://jhau.de/privateco.html">Privateco</a>
+</footer>
+
+</main>
+
+<script>
+
+"use strict";
+
+/*
+============================================================
+HISTORIA DATUMARO
+
+Kolumnoj:
+
+Landokodo
+esperantujo.directory
+Loghantaro en milionoj
+UEA
+lernu.net
+Pasporta Servo
+edukado.net
+Naciaj organizoj
+
+La signo "-" signifas mankantan datumon.
+============================================================
+*/
+
+const RAW = `
+AFG 0 27.7 1 48 0 0 0
+ALB 0 2.8 14 64 1 5 33
+DZA 1 39.2 6 503 1 8 0
+AND - 0.078 0 167 0 8 0
+AGO 1 21.5 2 42 0 0 -
+ARG 27 41.5 29 1965 16 61 140
+ARM 0 3.0 12 92 0 1 27
+AUS 23 23.1 40 2568 16 52 130
+AUT 4 8.6 44 780 8 23 79
+AZE 1 9.8 1 112 0 2 0
+BHS 1 0.378 1 15 0 0 0
+BGD 0 156.6 2 49 0 1 0
+BLR 5 9.5 12 425 5 6 0
+BEL 16 11.3 143 1695 37 106 360
+BLZ 1 0.380 1 14 0 0 0
+BEN 0 10.6 14 69 6 6 500
+BTN 0 0.8 0 8 0 0 0
+BOL 1 11.0 2 330 0 3 0
+BIH 1 3.8 13 175 3 7 300
+BWA 0 2.2 0 8 0 0 0
+BRA 299 200.4 382 16845 137 577 385
+BRN 0 0.417 0 13 0 0 0
+BGR 7 7.2 45 622 11 10 140
+BFA 1 19 0 15 0 0 0
+BDI 0 10.1 15 41 3 9 95
+KHM 0 15.6 2 26 1 1 -
+CMR 0 22.7 4 35 0 1 -
+CAN 27 35.2 67 3982 25 63 115
+CAF 0 5.0 0 26 2 0 0
+CHL 7 17.6 10 1541 4 11 -
+COL 13 47.12 24 3307 13 42 -
+COG 0 4.7 3 13 0 0 0
+CUB 2 11.3 35 152 10 13 350
+CYP 0 0.8 2 64 0 2 -
+DNK 9 5.7 86 995 16 22 140
+DJI 0 0.9 0 8 0 0 0
+DOM 2 10.4 3 551 1 0 0
+EGY 1 82.1 1 364 1 0 0
+ECU 2 15.7 4 642 1 6 0
+GNQ 0 1.2 0 5 0 0 0
+ERI 0 5.3 0 7 0 0 0
+EST 2 1.3 17 151 2 2 100
+TLS 1 1.2 4 11 0 0 0
+ETH 0 101.9 1 43 0 0 0
+FJI - 0.9 0 8 0 0 0
+PHL 12 98.4 6 584 1 3 0
+FIN 6 5.5 97 1105 12 35 300
+FRA 86 66.4 734 7061 234 637 650
+GAB 0 1.8 0 19 0 0 0
+GMB 0 1.9 0 7 0 0 0
+GEO 0 3.7 3 71 2 2 0
+GHA 0 28.3 5 60 3 2 -
+GRC 1 10.8 11 383 2 5 65
+GRL 0 0.056 0 7 0 0 0
+GTM 3 15.5 2 438 1 3 -
+GIN 0 12.9 0 10 0 0 0
+GNB 0 1.5 0 7 0 0 0
+GUY 0 0.746 0 3 0 0 0
+HTI 1 11.1 0 48 0 0 0
+NLD 25 17 205 2182 32 106 235
+HND 2 8.1 2 199 0 1 0
+HKG - 7.4 2 1048 1 3 -
+ISL 1 0.323 14 92 1 2 50
+IND 3 1252 14 1371 4 7 150
+IDN 8 249.9 9 1136 0 15 0
+IRQ 2 36.8 0 53 0 0 0
+IRN 57 77.5 60 1781 17 39 40
+IRL 5 4.6 10 627 2 2 63
+ISR 6 8.1 64 1812 3 15 160
+ITA 29 59.8 171 2997 27 151 910
+CIV 0 22.7 1 53 0 0 100
+JAM 0 2.7 0 27 0 0 0
+JPN 10 127.3 378 1399 11 62 1298
+JOR 1 9.8 0 68 0 0 0
+KAZ 2 17.0 8 286 0 10 0
+CPV - 0.531 0 23 0 0 0
+KEN 0 44.3 3 65 1 0 -
+CHN 17 1357 135 8273 38 91 1144
+KGZ 1 6.1 1 37 0 2 0
+COD 2 67.5 16 118 3 18 456
+KOR 4 50.2 87 1520 11 44 250
+CRI 4 4.9 8 636 3 7 34
+HRV 4 4.2 32 409 3 16 316
+KWT 0 4.2 0 46 0 0 0
+LAO 0 6.5 0 17 0 0 0
+LSO 0 1.9 0 1 0 0 0
+LVA 1 2.0 18 160 1 5 102
+LBN 1 6.0 1 88 0 0 0
+LBR 0 4.1 0 8 0 0 0
+LBY 0 6.4 0 21 0 0 0
+LIE - 0.037 0 8 0 0 0
+LTU 8 3.0 43 5127 13 32 960
+LUX 2 0.57 17 86 4 5 104
+MDG 1 22.9 6 66 3 4 70
+MKD 1 2.1 4 48 2 2 45
+MWI 0 16.8 2 7 0 3 0
+MYS 2 31.9 0 662 1 5 0
+MLD - 0.344 0 4 0 0 0
+MLI 0 18.3 1 21 0 1 -
+MTA - 0.425 3 28 0 1 3
+MAR 1 33.0 5 1096 0 4 0
+MRT 0 3.7 0 16 0 0 0
+MAU - 1.3 0 23 0 0 0
+MEX 40 122.3 26 5162 19 67 145
+MDA 0 3.6 1 102 1 3 0
+MNG 2 2.8 19 58 3 2 50
+MNE 0 0.621 1 11 0 0 -
+MOZ 0 26.4 0 14 0 0 0
+MMR 1 54.6 1 25 0 1 0
+NAM 0 2.3 0 21 0 0 0
+NPL 7 31.0 26 115 2 4 147
+NCL 0 0.268 2 46 1 6 -
+NZL 8 4.5 21 577 5 6 46
+NIC 1 6.1 19 295 1 8 -
+NER 0 20.7 3 25 1 1 -
+NGA 1 173.6 10 77 2 2 142
+NOR 7 5.2 36 826 14 14 144
+OMN 0 4.6 0 7 0 0 0
+PAK 5 182.1 40 195 29 2 450
+PAN 0 3.9 0 214 0 1 0
+PNG 0 8.2 0 0 0 0 0
+PRY 0 6.8 0 147 0 1 0
+PER 6 30.4 9 1815 2 13 -
+POL 48 38.5 162 4556 62 197 620
+PRT 5 10.3 11 1025 2 17 95
+PRI 3 3.5 1 288 0 2 0
+QAT 0 2.6 0 37 0 1 0
+ROU 5 19.8 35 422 3 17 51
+RUS 43 144.0 107 7343 76 193 148
+RWA 0 11.6 4 21 0 0 0
+SLB 0 0.642 0 3 0 0 0
+SLV 1 6.3 1 218 3 2 0
+SAU 0 28.8 0 163 0 0 0
+CHE 9 8.1 85 935 29 44 170
+SEN 0 14.8 4 129 6 12 -
+SRB 5 7.1 28 234 5 15 -
+SLE 0 7.1 0 10 0 0 0
+SVK 2 5.4 30 1418 5 28 80
+SVN 0 2.1 14 233 1 18 106
+SOM 0 11.1 0 3 0 0 0
+ESP 60 46.4 131 5876 47 207 285
+LKA 0 21.2 3 31 0 0 -
+SSD 0 12.1 0 1 0 0 0
+ZAF 10 53.0 5 288 6 2 54
+SDN 0 41.2 0 35 0 1 0
+SUR 0 0.541 0 7 0 0 0
+SWE 19 9.9 103 1609 30 46 275
+SWZ 0 1.3 1 6 1 1 0
+SYR 1 18.6 0 82 0 0 0
+TJK 1 8.6 3 14 1 3 25
+TWN 5 23.5 10 1771 3 10 -
+TZA 1 55.2 9 23 1 1 -
+TCD 0 14.5 3 2 0 0 0
+THA 3 67.0 5 277 3 3 0
+CZE 11 10.5 86 1724 23 64 105
+TGO 0 7.1 28 81 6 14 300
+TTO 0 1.4 0 28 0 0 0
+TUN 0 11.2 5 241 0 0 0
+TKM 0 4.8 0 5 0 0 0
+TUR 13 74.9 14 1193 0 14 0
+DEU 76 81.5 480 6684 109 226 1086
+ARE 2 9.9 1 173 2 2 0
+UGA 0 36.9 6 18 0 1 -
+GBR 55 65.1 119 5484 28 90 385
+UKR 13 42.9 47 2042 27 38 160
+HUN 39 9.8 80 7950 35 234 120
+URY 2 3.4 13 278 2 4 30
+USA 210 318.9 245 30152 76 354 700
+UZB 0 31.6 2 72 1 1 0
+VUT 0 0.277 0 2 1 0 0
+VEN 16 30.4 7 1156 4 16 32
+VNM 5 89.7 63 1287 0 30 200
+YEM 0 27.5 0 28 0 0 0
+ZMB 0 15.9 0 15 1 2 0
+ZWE 0 14.2 1 30 1 1 0
+`;
+
+/*
+============================================================
+LANDNOMOJ
+
+Lau la Listo de Rekomendataj Landnomoj (2009)
+kaj la Deka Oficiala Aldono (2023).
+
+La historiaj identigiloj estas konservitaj.
+============================================================
+*/
+
+const NAMES = {
+
+    AFG: "Afganujo",
+    ALB: "Albanujo",
+    DZA: "Algherio",
+    AND: "Andoro",
+    AGO: "Angolo",
+    ARG: "Argentino",
+    ARM: "Armenujo",
+    AUS: "Australio",
+    AUT: "Austrujo",
+    AZE: "Azerbajghano",
+    BHS: "Bahamoj",
+    BGD: "Bangladesho",
+    BLR: "Belorusujo",
+    BEL: "Belgujo",
+    BLZ: "Belizo",
+    BEN: "Benino",
+    BTN: "Butano",
+    BOL: "Bolivio",
+    BIH: "Bosnujo kaj Hercegovino",
+    BWA: "Bocvano",
+    BRA: "Brazilo",
+    BRN: "Brunejo",
+    BGR: "Bulgarujo",
+    BFA: "Burkino",
+    BDI: "Burundo",
+    KHM: "Kambogho",
+    CMR: "Kameruno",
+    CAN: "Kanado",
+    CAF: "Centr-Afriko",
+    CHL: "Chilio",
+    COL: "Kolombio",
+    COG: "Respubliko Kongo",
+    CUB: "Kubo",
+    CYP: "Kipro",
+    DNK: "Danujo",
+    DJI: "Ghibutio",
+    DOM: "Dominika Respubliko",
+    EGY: "Egiptujo",
+    ECU: "Ekvadoro",
+    GNQ: "Ekvatora Gvineo",
+    ERI: "Eritreo",
+    EST: "Estonujo",
+    TLS: "Orienta Timoro",
+    ETH: "Etiopujo",
+    FJI: "Fighio",
+    PHL: "Filipinoj",
+    FIN: "Finnlando",
+    FRA: "Francujo",
+    GAB: "Gabono",
+    GMB: "Gambio",
+    GEO: "Kartvelujo",
+    GHA: "Ganao",
+    GRC: "Grekujo",
+    GRL: "Gronlando",
+    GTM: "Gvatemalo",
+    GIN: "Gvineo",
+    GNB: "Gvineo-Bisauo",
+    GUY: "Gujano",
+    HTI: "Haitio",
+    NLD: "Nederlando",
+    HND: "Honduro",
+    HKG: "Honkongo",
+    ISL: "Islando",
+    IND: "Barato",
+    IDN: "Indonezio",
+    IRQ: "Irako",
+    IRN: "Irano",
+    IRL: "Irlando",
+    ISR: "Israelo",
+    ITA: "Italujo",
+    CIV: "Ebur-Bordo",
+    JAM: "Jamajko",
+    JPN: "Japanujo",
+    JOR: "Jordanio",
+    KAZ: "Kazahhujo",
+    CPV: "Kaboverdo",
+    KEN: "Kenjo",
+    CHN: "Chinujo",
+    KGZ: "Kirgizujo",
+    COD: "Demokratia Respubliko Kongo",
+    KOR: "Sud-Koreujo",
+    CRI: "Kostariko",
+    HRV: "Kroatujo",
+    KWT: "Kuvajto",
+    LAO: "Laoso",
+    LSO: "Lesoto",
+    LVA: "Latvujo",
+    LBN: "Libano",
+    LBR: "Liberio",
+    LBY: "Libio",
+    LIE: "Lihhtenshtejno",
+    LTU: "Litovujo",
+    LUX: "Luksemburgo",
+    MDG: "Madagaskaro",
+    MKD: "Nord-Makedonujo",
+    MWI: "Malavio",
+    MYS: "Malajzio",
+    MLD: "Maldivoj",
+    MLI: "Malio",
+    MTA: "Malto",
+    MAR: "Maroko",
+    MRT: "Mauritanio",
+    MAU: "Mauricio",
+    MEX: "Meksiko",
+    MDA: "Moldavujo",
+    MNG: "Mongolujo",
+    MNE: "Montenegro",
+    MOZ: "Mozambiko",
+    MMR: "Birmo",
+    NAM: "Namibio",
+    NPL: "Nepalo",
+    NCL: "Nov-Kaledonio",
+    NZL: "Nov-Zelando",
+    NIC: "Nikaragvo",
+    NER: "Nighero",
+    NGA: "Nigherio",
+    NOR: "Norvegujo",
+    OMN: "Omano",
+    PAK: "Pakistano",
+    PAN: "Panamo",
+    PNG: "Papuo-Nov-Gvineo",
+    PRY: "Paragvajo",
+    PER: "Peruo",
+    POL: "Pollando",
+    PRT: "Portugalujo",
+    PRI: "Porto-Riko",
+    QAT: "Kataro",
+    ROU: "Rumanujo",
+    RUS: "Rusujo",
+    RWA: "Ruando",
+    SLB: "Salomonoj",
+    SLV: "Salvadoro",
+    SAU: "Sauda Arabujo",
+    CHE: "Svislando",
+    SEN: "Senegalo",
+    SRB: "Serbujo",
+    SLE: "Sieraleono",
+    SVK: "Slovakujo",
+    SVN: "Slovenujo",
+    SOM: "Somalujo",
+    ESP: "Hispanujo",
+    LKA: "Srilanko",
+    SSD: "Sud-Sudano",
+    ZAF: "Sud-Afriko",
+    SDN: "Sudano",
+    SUR: "Surinamo",
+    SWE: "Svedujo",
+    SWZ: "Svazilando",
+    SYR: "Sirio",
+    TJK: "Taghikujo",
+    TWN: "Tajvano",
+    TZA: "Tanzanio",
+    TCD: "Chado",
+    THA: "Tajlando",
+    CZE: "Chehhujo",
+    TGO: "Togolando",
+    TTO: "Trinidado kaj Tobago",
+    TUN: "Tunizio",
+    TKM: "Turkmenujo",
+    TUR: "Turkujo",
+    DEU: "Germanujo",
+    ARE: "Unuighintaj Arabaj Emirlandoj",
+    UGA: "Ugando",
+    GBR: "Britujo",
+    UKR: "Ukrainujo",
+    HUN: "Hungarujo",
+    URY: "Urugvajo",
+    USA: "Usono",
+    UZB: "Uzbekujo",
+    VUT: "Vanuatuo",
+    VEN: "Venezuelo",
+    VNM: "Vjetnamujo",
+    YEM: "Jemeno",
+    ZMB: "Zambio",
+    ZWE: "Zimbabvo"
+
+};
+
+/*
+============================================================
+KONSTANTOJ
+============================================================
+*/
+
+const $ = id => document.getElementById(id);
+
+const STORAGE = "SVN_W_VERSION_3";
+
+const OLD_STORAGE = "SVN_W_VERSION_2";
+
+const REFERENCE = 62983.9;
+
+const HISTORICAL_IDS = [
+    "uea", "lernu", "espdir", "ps", "edu", "nat"
+];
+
+const SHARED_IDS = [
+    "uea", "espdir", "ps", "edu"
+];
+
+/*
+khatbackup el la originala R-programo
+*/
+
+const KHAT = {
+
+    uea: 3.3144869,
+    lernu: 2.6375309,
+    espdir: 3.3144869,
+    ps: 3.3144869,
+    edu: 3.3144869,
+    nat: 0.2140745
+
+};
+
+/*
+Publikigitaj historiaj landaj rezultoj.
+
+Ili estas uzataj nur por komparo,
+neniam por la kalkulado de la takso.
+*/
+
+const LAND_REFERENCE = {
+
+    AND: [620.03, 48.4],
+    LTU: [249.32, 748.0],
+    ISL: [210.07, 67.9],
+    HUN: [203.82, 1997.5],
+    LUX: [196.82, 112.2],
+    FIN: [105.89, 582.4],
+    FRA: [104.01, 6906.6],
+    CHE: [89.44, 724.4],
+    EST: [74.02, 96.2],
+    POL: [57.55, 2215.9],
+    DEU: [47.51, 3871.8],
+    ESP: [47.38, 2198.5],
+    NZL: [46.42, 208.9],
+    BRA: [36.50, 7314.0],
+    CAN: [29.36, 1033.4],
+    USA: [18.34, 5847.1],
+    RUS: [15.96, 2298.1],
+    JPN: [11.31, 1439.9],
+    CHN: [1.20, 1626.6],
+    PNG: [0, 0]
+
+};
+
+const DEFAULT_CALIBRATION = [
+    "EST", "LTU", "NZL", "RUS", "HUN", "CAN"
+];
+
+const ORIGINAL_SELECTED = [
+    "EST", "LTU", "NZL", "RUS"
+];
+
+const CENSUS = {
+
+    EST: "209",
+    LTU: "604",
+    NZL: "123",
+    RUS: "992",
+    HUN: "8397",
+    CAN: ""
+
+};
+
+const FIELDS = [
+
+    "year",
+    "worldPopulation",
+    "method",
+    "alphaMode",
+    "kappaMode",
+    "solverMode",
+    "kappa",
+    "captureNameA",
+    "captureNameB",
+    "captureA",
+    "captureB",
+    "captureAB"
+
+];
+
+/*
+============================================================
+KOMENCAJ DATUMOJ
+============================================================
+*/
+
+function historicalData() {
+
+    const sources = [
+
+        ["uea", "UEA", true],
+        ["lernu", "lernu.net", true],
+        ["espdir", "esperantujo.directory", true],
+        ["ps", "Pasporta Servo", true],
+        ["edu", "edukado.net", true],
+        ["nat", "Naciaj organizoj", true],
+        ["tejo", "TEJO", false],
+        ["ami", "Amikumu", false],
+        ["duo", "Duolingo", false]
+
+    ].map(([id, name, use]) => ({
+
+        id,
+        name,
+        use,
+        override: "",
+        low: "",
+        central: "",
+        high: ""
+
+    }));
+
+    const countries = RAW.trim().split(/\n/).map(line => {
+
+        const a = line.trim().split(/\s+/);
+
+        if (a.length !== 8) {
+
+            throw new Error(
+                "Eraro en la historia datumaro: " + line
+            );
+
+        }
+
+        const val = x => x === "-" ? "" : x;
+
+        const code = a[0];
+
+        if (!Object.hasOwn(NAMES, code)) {
+
+            throw new Error(
+                "Mankas landnomo por " + code
+            );
+
+        }
+
+        return {
+
+            code,
+
+            name: NAMES[code],
+
+            pop: val(a[2]),
+
+            calibration:
+                DEFAULT_CALIBRATION.includes(code),
+
+            selected:
+                ORIGINAL_SELECTED.includes(code),
+
+            census: CENSUS[code] ?? "",
+
+            values: {
+
+                espdir: val(a[1]),
+                uea: val(a[3]),
+                lernu: val(a[4]),
+                ps: val(a[5]),
+                edu: val(a[6]),
+                nat: val(a[7])
+
+            }
+
+        };
+
+    });
+
+    const sum = id => countries.reduce(
+
+        (s,c) => s + Number(c.values[id] || 0),
+
+        0
+
+    );
+
+    return {
+
+        version: 3,
+
+        sources,
+
+        countries,
+
+        settings: {
+
+            year: "2016",
+
+            worldPopulation: "",
+
+            method: "A2",
+
+            alphaMode: "means",
+
+            kappaMode: "original",
+
+            solverMode: "simple",
+
+            kappa: "1",
+
+            repeatPrior: true,
+
+            captureNameA: "UEA",
+
+            captureNameB: "Pasporta Servo",
+
+            captureA: String(sum("uea")),
+
+            captureB: String(sum("ps")),
+
+            captureAB: ""
+
+        }
+
+    };
+
+}
+
+let data = historicalData();
+
+let lastLandResults = null;
+
+/*
+============================================================
+GHENERALAJ HELPFUNKCIOJ
+============================================================
+*/
+
+function esc(value) {
+
+    return String(value ?? "")
+
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+
+}
+
+function fmt(x, decimals = 0) {
+
+    if (!Number.isFinite(x)) return "—";
+
+    return x.toLocaleString("de-DE", {
+
+        minimumFractionDigits: decimals,
+
+        maximumFractionDigits: decimals
+
+    }).replaceAll(".", "\u00a0");
+
+}
+
+function scientific(x, digits = 8) {
+
+    if (!Number.isFinite(x)) return "—";
+
+    if (x === 0) return "0";
+
+    return x.toExponential(digits).replace(".", ",");
+
+}
+
+function percent(x) {
+
+    return (x > 0 ? "+" : "") +
+
+        fmt(x, 3) + " %";
+
+}
+
+function num(value, name, integer = false) {
+
+    const t = String(value ?? "")
+
+        .trim()
+
+        .replace(/\s/g, "")
+
+        .replace(",", ".");
+
+    if (t === "") return null;
+
+    if (!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(t)) {
+
+        throw new Error("Nevalida nombro: " + name);
+
+    }
+
+    const n = Number(t);
+
+    if (!Number.isFinite(n) || n < 0 || n > 1e13) {
+
+        throw new Error("Nevalida nombro: " + name);
+
+    }
+
+    if (integer && !Number.isSafeInteger(n)) {
+
+        throw new Error(
+            "Necesas entjera nombro: " + name
+        );
+
+    }
+
+    return n;
+
+}
+
+function positive(value, name, integer = false) {
+
+    const n = num(value, name, integer);
+
+    if (n === null || n <= 0) {
+
+        throw new Error(
+            "Necesas pozitiva nombro: " + name
+        );
+
+    }
+
+    return n;
+
+}
+
+function sum(array) {
+
+    return array.reduce((a,b) => a+b, 0);
+
+}
+
+function mean(array) {
+
+    if (!array.length) return NaN;
+
+    return sum(array) / array.length;
+
+}
+
+function warning(text) {
+
+    return '<div class="notice">' +
+        esc(text) + '</div>';
+
+}
+
+function info(text) {
+
+    return '<div class="info">' +
+        esc(text) + '</div>';
+
+}
+
+function success(text) {
+
+    return '<div class="success">' +
+        esc(text) + '</div>';
+
+}
+
+function table(headers, rows, scrolling = false) {
+
+    let h = '<div class="' +
+
+        (scrolling ? "scrolltable" : "tablebox") +
+
+        '"><table><thead><tr>';
+
+    for (const v of headers) {
+
+        h += "<th>" + esc(v) + "</th>";
+
+    }
+
+    h += "</tr></thead><tbody>";
+
+    for (const row of rows) {
+
+        h += "<tr>";
+
+        for (const v of row) {
+
+            h += "<td>" + esc(v) + "</td>";
+
+        }
+
+        h += "</tr>";
+
+    }
+
+    return h + "</tbody></table></div>";
+
+}
+
+function details(title, content, open = false) {
+
+    return "<details" + (open ? " open" : "") +
+
+        "><summary>" + esc(title) +
+
+        "</summary>" + content + "</details>";
+
+}
+
+function visible(id, show) {
+
+    $(id).hidden = !show;
+
+}
+
+function invalidate() {
+
+    visible("resultsSection", false);
+
+    visible("resultExports", false);
+
+    lastLandResults = null;
+
+    $("status").textContent = "";
+
+}
+
+function activeSources() {
+
+    return data.sources.filter(s => s.use);
+
+}
+
+function getSettings() {
+
+    for (const id of FIELDS) {
+
+        data.settings[id] = $(id).value;
+
+    }
+
+    data.settings.repeatPrior = $("repeatPrior").checked;
+
+    return data;
+
+}
+
+function cell(row, content, cls = "") {
+
+    const td = document.createElement("td");
+
+    td.className = cls;
+
+    if (content instanceof Node) {
+
+        td.appendChild(content);
+
+    } else {
+
+        td.textContent = content;
+
+    }
+
+    row.appendChild(td);
+
+    return td;
+
+}
+
+function input(value, callback, cls = "num") {
+
+    const e = document.createElement("input");
+
+    e.type = "text";
+
+    e.className = cls;
+
+    e.value = value ?? "";
+
+    e.placeholder = "—";
+
+    if (cls === "num" || cls === "pop") {
+
+        e.inputMode = "decimal";
+
+    }
+
+    e.addEventListener("input", () => {
+
+        callback(e.value);
+
+        invalidate();
+
+    });
+
+    return e;
+
+}
+
+function check(value, callback) {
+
+    const e = document.createElement("input");
+
+    e.type = "checkbox";
+
+    e.checked = Boolean(value);
+
+    e.addEventListener("change", () => {
+
+        callback(e.checked);
+
+        invalidate();
+
+    });
+
+    return e;
+
+}
+
+function headings(id, labels) {
+
+    const head = $(id);
+
+    head.replaceChildren();
+
+    const row = document.createElement("tr");
+
+    for (const text of labels) {
+
+        const th = document.createElement("th");
+
+        th.textContent = text;
+
+        row.appendChild(th);
+
+    }
+
+    head.appendChild(row);
+
+}
+
+/*
+============================================================
+SUMOJ, MEZNOMBROJ KAJ DATUMKONTROLO
+============================================================
+*/
+
+function sourceStats(source) {
+
+    let total = 0;
+
+    let known = 0;
+
+    for (const c of data.countries) {
+
+        const x = num(
+
+            c.values[source.id],
+
+            c.name + ", " + source.name,
+
+            true
+
+        );
+
+        if (x !== null) {
+
+            total += x;
+
+            known++;
+
+        }
+
+    }
+
+    if (!Number.isSafeInteger(total)) {
+
+        throw new Error(
+            "Tro granda sumo: " + source.name
+        );
+
+    }
+
+    return {
+
+        sum: total,
+
+        known,
+
+        missing: data.countries.length - known,
+
+        mean: known ? total/known : null
+
+    };
+
+}
+
+function worldCount(source) {
+
+    const override = num(
+
+        source.override,
+
+        source.name,
+
+        true
+
+    );
+
+    if (override !== null) return override;
+
+    const stats = sourceStats(source);
+
+    if (!stats.known) return null;
+
+    return stats.sum;
+
+}
+
+function refreshTotals() {
+
+    let total = 0;
+
+    let observations = 0;
+
+    let errorMessage = "";
+
+    for (const s of data.sources) {
+
+        try {
+
+            const v = sourceStats(s);
+
+            if ($("sum_" + s.id)) {
+
+                $("sum_" + s.id).textContent =
+
+                    v.known ? fmt(v.sum) : "—";
+
+                $("known_" + s.id).textContent =
+                    fmt(v.known);
+
+                $("missing_" + s.id).textContent =
+                    fmt(v.missing);
+
+                $("mean_" + s.id).textContent =
+
+                    v.mean === null ? "—" : fmt(v.mean, 5);
+
+            }
+
+            if (s.use) {
+
+                total += v.sum;
+
+                observations += v.known;
+
+            }
+
+        } catch (error) {
+
+            errorMessage = error.message;
+
+            if ($("sum_" + s.id)) {
+
+                $("sum_" + s.id).textContent = "Eraro";
+
+                $("mean_" + s.id).textContent = "—";
+
+            }
+
+        }
+
+    }
+
+    $("sourceTotals").textContent = errorMessage ||
+
+        "Sumo de la konataj landaj membrokvantoj " +
+
+        "de la elektitaj fontoj: " + fmt(total) +
+
+        ". Historia referenca sumo: 206 886.";
+
+    $("numberCountries").textContent =
+        fmt(data.countries.length);
+
+    $("numberSources").textContent =
+        fmt(activeSources().length);
+
+    $("numberCalibration").textContent = fmt(
+
+        data.countries.filter(c =>
+
+            c.calibration && c.selected &&
+
+            String(c.census ?? "").trim() !== ""
+
+        ).length
+
+    );
+
+    $("numberObservations").textContent =
+
+        errorMessage ? "—" : fmt(observations);
+
+}
+
+/*
+============================================================
+KREADO DE LA FORMULARO
+============================================================
+*/
+
+function renderSources() {
+
+    const body = $("sourcesBody");
+
+    body.replaceChildren();
+
+    for (const s of data.sources) {
+
+        const row = document.createElement("tr");
+
+        row.classList.toggle("inactive", !s.use);
+
+        const name = input(
+
+            s.name,
+
+            v => s.name = v,
+
+            "sourcename"
+
+        );
+
+        name.addEventListener("change", () => {
+
+            renderCalibration();
+
+            renderCountries();
+
+            renderRatios();
+
+        });
+
+        cell(row, name);
+
+        cell(row, check(s.use, v => {
+
+            s.use = v;
+
+            row.classList.toggle("inactive", !v);
+
+            renderCalibration();
+
+            renderCountries();
+
+            renderRatios();
+
+            refreshTotals();
+
+        }));
+
+        cell(row, "").id = "sum_" + s.id;
+
+        cell(row, "").id = "known_" + s.id;
+
+        cell(row, "").id = "missing_" + s.id;
+
+        cell(row, "").id = "mean_" + s.id;
+
+        const override = input(
+
+            s.override,
+
+            v => s.override = v
+
+        );
+
+        override.dataset.override = "yes";
+
+        override.disabled = $("method").value === "A2";
+
+        cell(row, override);
+
+        body.appendChild(row);
+
+    }
+
+    refreshTotals();
+
+}
+
+function memberInput(country, source, origin) {
+
+    const e = input(
+
+        country.values[source.id] ?? "",
+
+        value => {
+
+            country.values[source.id] = value;
+
+            const other =
+
+                (origin === "cal" ? "all_" : "cal_") +
+
+                country.code + "_" + source.id;
+
+            const linked = $(other);
+
+            if (linked) linked.value = value;
+
+            refreshTotals();
+
+        }
+
+    );
+
+    e.id = origin + "_" + country.code + "_" + source.id;
+
+    e.setAttribute(
+
+        "aria-label",
+
+        country.name + ", " + source.name
+
+    );
+
+    return e;
+
+}
+
+function renderCalibration() {
+
+    const sources = activeSources();
+
+    headings("calibrationHead", [
+
+        "Lando",
+
+        "Uzi",
+
+        "Censa nombro",
+
+        ...sources.map(s => s.name)
+
+    ]);
+
+    const body = $("calibrationBody");
+
+    body.replaceChildren();
+
+    const countries = data.countries
+
+        .filter(c => c.calibration)
+
+        .sort((a,b) => {
+
+            let i = DEFAULT_CALIBRATION.indexOf(a.code);
+
+            let j = DEFAULT_CALIBRATION.indexOf(b.code);
+
+            if (i < 0) i = 999;
+
+            if (j < 0) j = 999;
+
+            return i-j || a.name.localeCompare(b.name, "eo");
+
+        });
+
+    for (const c of countries) {
+
+        const row = document.createElement("tr");
+
+        row.classList.toggle("inactive", !c.selected);
+
+        cell(row, c.name);
+
+        cell(row, check(c.selected, v => {
+
+            c.selected = v;
+
+            row.classList.toggle("inactive", !v);
+
+            refreshTotals();
+
+            if ($("countryFilter").value === "selected") {
+
+                renderCountries();
+
+            }
+
+        }));
+
+        cell(row, input(c.census, v => {
+
+            c.census = v;
+
+            refreshTotals();
+
+        }));
+
+        for (const s of sources) {
+
+            cell(row, memberInput(c, s, "cal"));
+
+        }
+
+        body.appendChild(row);
+
+    }
+
+    const select = $("extraCalibration");
+
+    select.replaceChildren();
+
+    data.countries
+
+        .filter(c => !c.calibration)
+
+        .sort((a,b) => a.name.localeCompare(b.name, "eo"))
+
+        .forEach(c => {
+
+            const option = document.createElement("option");
+
+            option.value = c.code;
+
+            option.textContent = c.name + " (" + c.code + ")";
+
+            select.appendChild(option);
+
+        });
+
+    refreshTotals();
+
+}
+
+function normalizeSearch(text) {
+
+    return String(text)
+
+        .toLowerCase()
+
+        .normalize("NFD")
+
+        .replace(/[\u0300-\u036f]/g, "");
+
+}
+
+function renderCountries() {
+
+    const sources = activeSources();
+
+    headings("countryHead", [
+
+        "Kodo",
+
+        "Lando",
+
+        "Loghantaro (milionoj)",
+
+        ...sources.map(s => s.name)
+
+    ]);
+
+    const query = normalizeSearch(
+
+        $("countrySearch").value.trim()
+
+    );
+
+    const filter = $("countryFilter").value;
+
+    const body = $("countryBody");
+
+    body.replaceChildren();
+
+    let count = 0;
+
+    for (const c of data.countries) {
+
+        const text = normalizeSearch(
+
+            c.code + " " + c.name
+
+        );
+
+        if (query && !text.includes(query)) continue;
+
+        if (filter === "calibration" && !c.calibration) {
+
+            continue;
+
+        }
+
+        if (
+
+            filter === "selected" &&
+
+            !(c.calibration && c.selected)
+
+        ) continue;
+
+        if (
+
+            filter === "missing" &&
+
+            !sources.some(s =>
+
+                String(c.values[s.id] ?? "").trim() === ""
+
+            )
+
+        ) continue;
+
+        const row = document.createElement("tr");
+
+        cell(
+
+            row,
+
+            c.code,
+
+            c.calibration ? "calibration" : ""
+
+        );
+
+        const name = input(
+
+            c.name,
+
+            v => c.name = v,
+
+            "countryname"
+
+        );
+
+        name.addEventListener("change", renderCalibration);
+
+        cell(row, name);
+
+        cell(row, input(
+
+            c.pop,
+
+            v => c.pop = v,
+
+            "pop"
+
+        ));
+
+        for (const s of sources) {
+
+            cell(row, memberInput(c, s, "all"));
+
+        }
+
+        body.appendChild(row);
+
+        count++;
+
+    }
+
+    $("countryCount").textContent =
+
+        "Montrataj landoj: " + count +
+
+        " el " + data.countries.length + ".";
+
+}
+
+function renderRatios() {
+
+    const body = $("ratioBody");
+
+    body.replaceChildren();
+
+    for (const s of activeSources()) {
+
+        const row = document.createElement("tr");
+
+        cell(row, s.name);
+
+        for (const key of ["low", "central", "high"]) {
+
+            cell(row, input(
+
+                s[key],
+
+                v => s[key] = v
+
+            ));
+
+        }
+
+        body.appendChild(row);
+
+    }
+
+}
+
+function updateMethod() {
+
+    const method = $("method").value;
+
+    const km = $("kappaMode").value;
+
+    const censuses = method === "A1" || method === "A2";
+
+    visible("sourcesSection", method !== "B");
+
+    visible("calibrationSection", censuses);
+
+    visible("countrySection", method !== "B");
+
+    visible("captureSection", method === "B");
+
+    visible("ratioSection", method === "C");
+
+    visible("kappaSection", method !== "B");
+
+    visible("originalOptions", method === "A2");
+
+    visible(
+
+        "fixedKappaOptions",
+
+        method !== "A2" || km === "fixed"
+
+    );
+
+    visible(
+
+        "priorOptions",
+
+        km === "original" || km === "individual"
+
+    );
+
+    document.querySelectorAll("[data-override]")
+
+        .forEach(e => e.disabled = method === "A2");
+
+    const descriptions = {
+
+        A1:
+
+            "Simpligita negativa binomiala modelo. " +
+
+            "Estas bezonataj la tutmondaj membrokvantoj " +
+
+            "kaj la datumoj de la por-akordigadaj landoj.",
+
+        A2:
+
+            "La kalkulilo taksas la relativajn densojn " +
+
+            "en la unuopaj landoj kaj poste skalas ilin " +
+
+            "per censaj datumoj. La defaultaj agordoj " +
+
+            "sekvas la du originalajn R-programojn.",
+
+        B:
+
+            "Censaj datumoj ne estas bezonataj. " +
+
+            "Necesas koni la nombron de personoj " +
+
+            "aperantaj en ambau membrolistoj.",
+
+        C:
+
+            "La kalkulado bazighas sur la supozataj " +
+
+            "procentvaloroj de la Esperanto-parolantoj " +
+
+            "apartenantaj al la unuopaj organizoj."
+
+    };
+
+    $("methodInfo").textContent = descriptions[method];
+
+}
+
+function renderAll() {
+
+    for (const id of FIELDS) {
+
+        $(id).value = data.settings[id] ?? "";
+
+    }
+
+    $("repeatPrior").checked =
+
+        Boolean(data.settings.repeatPrior);
+
+    renderSources();
+
+    renderCalibration();
+
+    renderCountries();
+
+    renderRatios();
+
+    updateMethod();
+
+    refreshTotals();
+
+    invalidate();
+
+}
+
+/*
+============================================================
+MATEMATIKAJ HELPFUNKCIOJ
+============================================================
+*/
+
+function fixedKappa() {
+
+    const k = positive($("kappa").value, "kappa");
+
+    if (k < 0.000001 || k > 1e9) {
+
+        throw new Error(
+
+            "Elektu kappa inter 0,000001 kaj " +
+
+            "1 000 000 000."
+
+        );
+
+    }
+
+    return k;
+
+}
+
+/*
+Logaritmo de la gamma-funkcio,
+aproksimado de Lanczos.
+*/
+
+const LANCZOS = [
+
+    676.5203681218851,
+
+    -1259.1392167224028,
+
+    771.32342877765313,
+
+    -176.61502916214059,
+
+    12.507343278686905,
+
+    -0.13857109526572012,
+
+    9.984369578019572e-6,
+
+    1.5056327351493116e-7
+
+];
+
+function logGamma(z) {
+
+    if (!(z > 0)) return NaN;
+
+    if (z < 0.5) {
+
+        return Math.log(Math.PI) -
+
+            Math.log(Math.sin(Math.PI*z)) -
+
+            logGamma(1-z);
+
+    }
+
+    z -= 1;
+
+    let x = 0.99999999999980993;
+
+    for (let i=0; i<LANCZOS.length; i++) {
+
+        x += LANCZOS[i] / (z+i+1);
+
+    }
+
+    const t = z + LANCZOS.length - 0.5;
+
+    return 0.5 * Math.log(2*Math.PI) +
+
+        (z+0.5)*Math.log(t) - t + Math.log(x);
+
+}
+
+/*
+Logaritmo de la negativa binomiala probablo.
+
+Ekvivalenta al:
+dnbinom(x, size=k, mu=mu, log=TRUE)
+*/
+
+function logNB(x, mu, k) {
+
+    if (!(k > 0) || mu < 0) return -Infinity;
+
+    if (mu === 0) {
+
+        return x === 0 ? 0 : -Infinity;
+
+    }
+
+    if (x === 0) {
+
+        return -k*Math.log1p(mu/k);
+
+    }
+
+    return logGamma(x+k) -
+
+        logGamma(k) -
+
+        logGamma(x+1) -
+
+        k*Math.log1p(mu/k) -
+
+        x*Math.log1p(k/mu);
+
+}
+
+/*
+Gamma-distribuo kun shape=2 kaj rate=2.
+
+dgamma(k, shape=2, rate=2, log=TRUE)
+*/
+
+function logPrior(k) {
+
+    if (!(k > 0)) return -Infinity;
+
+    return Math.log(4) + Math.log(k) - 2*k;
+
+}
+
+/*
+============================================================
+REPRODUKTO DE simple_maximize.R
+
+Originalaj agordoj:
+
+start_val = 0.0001
+lower = 0
+upper = 1
+step_size = (upper-lower)/10
+mins < 50
+stuck_count < 20
+============================================================
+*/
+
+function simpleMaximize(
+
+    func,
+
+    startVal = 0.0001,
+
+    lower = 0,
+
+    upper = 1
+
+) {
+
+    let stepSize = (upper-lower)/10;
+
+    let mins = 0;
+
+    let bestPos = startVal;
+
+    let bestVal = func(startVal);
+
+    while (mins < 50) {
+
+        let leftPos = Math.max(
+
+            lower,
+
+            bestPos-stepSize
+
+        );
+
+        let rightPos = Math.min(
+
+            upper,
+
+            bestPos+stepSize
+
+        );
+
+        let leftVal = func(leftPos);
+
+        let rightVal = func(rightPos);
+
+        let stuckCount = 0;
+
+        while (
+
+            (leftVal > bestVal || rightVal > bestVal) &&
+
+            stuckCount < 20
+
+        ) {
+
+            /*
+            R: which.max(c(left_val,right_val))
+            Che egaleco estas elektata la unua valoro.
+            */
+
+            if (leftVal >= rightVal) {
+
+                bestPos = leftPos;
+
+                bestVal = leftVal;
+
+            } else {
+
+                bestPos = rightPos;
+
+                bestVal = rightVal;
+
+            }
+
+            leftPos = Math.max(
+
+                lower,
+
+                bestPos-stepSize
+
+            );
+
+            rightPos = Math.min(
+
+                upper,
+
+                bestPos+stepSize
+
+            );
+
+            leftVal = func(leftPos);
+
+            rightVal = func(rightPos);
+
+            stuckCount++;
+
+        }
+
+        stepSize /= 2;
+
+        mins++;
+
+    }
+
+    return {
+
+        position: bestPos,
+
+        value: bestVal
+
+    };
+
+}
+
+/*
+============================================================
+METODO A2
+PREPARO DE LA MODELO
+============================================================
+*/
+
+function prepareOriginal() {
+
+    const mode = $("kappaMode").value;
+
+    const alphaMode = $("alphaMode").value;
+
+    const solverMode = $("solverMode").value;
+
+    const sources = activeSources().map(s => {
+
+        const stats = sourceStats(s);
+
+        if (!stats.known || !(stats.sum > 0)) {
+
+            throw new Error(
+
+                "La fonto " + s.name +
+
+                " ne havas pozitivan sumon de landaj datumoj. " +
+
+                "Malaktivigu ghin au aldonu datumojn."
+
+            );
+
+        }
+
+        return {
+
+            id: s.id,
+
+            name: s.name,
+
+            total: stats.sum,
+
+            known: stats.known,
+
+            missing: stats.missing,
+
+            mean: stats.mean
+
+        };
+
+    });
+
+    if (!sources.length) {
+
+        throw new Error("Elektu almenau unu fonton.");
+
+    }
+
+    if (mode === "backup") {
+
+        for (const s of sources) {
+
+            if (!Object.hasOwn(KHAT, s.id)) {
+
+                throw new Error(
+
+                    "Ne ekzistas historia kappa-valoro por " +
+
+                    s.name +
+
+                    ". Malaktivigu tiun fonton au elektu " +
+
+                    "alian kappa-metodon."
+
+                );
+
+            }
+
+        }
+
+    }
+
+    const grandTotal = sum(
+
+        sources.map(s => s.total)
+
+    );
+
+    /*
+    Originala R-programo:
+
+    a_js = apply(tr[,3:ncol(tr)],2,mean,na.rm=T)
+    a_js = a_js/sum(a_js)
+
+    Alternativa artikola difino:
+
+    alpha_j = sum_i x_ij / sum_ij x_ij
+    */
+
+    const denominator = sum(
+
+        sources.map(s =>
+
+            alphaMode === "means" ? s.mean : s.total
+
+        )
+
+    );
+
+    if (!(denominator > 0)) {
+
+        throw new Error("Ne eblas kalkuli alfa.");
+
+    }
+
+    for (const s of sources) {
+
+        s.alpha = (
+
+            alphaMode === "means" ? s.mean : s.total
+
+        ) / denominator;
+
+    }
+
+    /*
+    Grupigo de la parametroj kappa.
+
+    Originala R-vektoro:
+    k[c(1,2,1,1,1,3)]
+    */
+
+    const groupKeys = [];
+
+    for (const s of sources) {
+
+        let key;
+
+        if (mode === "common" || mode === "fixed") {
+
+            key = "@all";
+
+        } else if (
+
+            (mode === "original" || mode === "backup") &&
+
+            SHARED_IDS.includes(s.id)
+
+        ) {
+
+            key = "@shared";
+
+        } else {
+
+            key = s.id;
+
+        }
+
+        if (!groupKeys.includes(key)) {
+
+            groupKeys.push(key);
+
+        }
+
+        s.group = groupKeys.indexOf(key);
+
+    }
+
+    const countries = [];
+
+    let missingCountries = 0;
+
+    let observations = 0;
+
+    for (const c of data.countries) {
+
+        const obs = [];
+
+        for (const s of sources) {
+
+            const x = num(
+
+                c.values[s.id],
+
+                c.name + ", " + s.name,
+
+                true
+
+            );
+
+            /*
+            Lau la R-programo:
+            if(!is.na(rest[i]))
+            */
+
+            if (x === null) continue;
+
+            obs.push({
+
+                x,
+
+                alpha: s.alpha,
+
+                group: s.group,
+
+                sourceId: s.id,
+
+                logFactorial: x === 0 ? 0 : logGamma(x+1)
+
+            });
+
+            observations++;
+
+        }
+
+        if (!obs.length) {
+
+            if (c.calibration && c.selected) {
+
+                throw new Error(
+
+                    "Por la elektita por-akordigada lando " +
+
+                    c.name +
+
+                    " mankas chiuj elektitaj membrodatumoj."
+
+                );
+
+            }
+
+            missingCountries++;
+
+            continue;
+
+        }
+
+        const populationMillions = positive(
+
+            c.pop,
+
+            "loghantaro de " + c.name
+
+        );
+
+        const population = populationMillions * 1e6;
+
+        if (!Number.isFinite(population) || population < 1) {
+
+            throw new Error(
+
+                "Nevalida loghantaro de " + c.name
+
+            );
+
+        }
+
+        const selected = c.calibration && c.selected;
+
+        const census = selected
+
+            ? positive(c.census, "censo de " + c.name, true)
+
+            : num(c.census, "censo de " + c.name, true);
+
+        if (selected && census > population) {
+
+            throw new Error(
+
+                "La censa nombro de " + c.name +
+
+                " superas ghian loghantaron."
+
+            );
+
+        }
+
+        const upper = Math.min(
+
+            population,
+
+            Math.max(...obs.map(o => o.x/o.alpha))
+
+        );
+
+        countries.push({
+
+            code: c.code,
+
+            name: c.name,
+
+            population,
+
+            populationMillions,
+
+            selected,
+
+            census,
+
+            upper,
+
+            obs
+
+        });
+
+    }
+
+    if (!countries.length) {
+
+        throw new Error(
+
+            "Ne ekzistas uzeblaj landaj datumoj."
+
+        );
+
+    }
+
+    if (!countries.some(c => c.selected)) {
+
+        throw new Error(
+
+            "Elektu almenau unu por-akordigadan landon."
+
+        );
+
+    }
+
+    return {
+
+        sources,
+
+        countries,
+
+        groupKeys,
+
+        grandTotal,
+
+        missingCountries,
+
+        observations,
+
+        alphaMode,
+
+        solverMode,
+
+        mode,
+
+        repeatPrior: $("repeatPrior").checked
+
+    };
+
+}
+
+/*
+============================================================
+LANDOSPECIFA VERSHAJNO
+
+La terminoj sendependaj de p estas antaukalkulataj
+por rapidigi simpleMaximize.
+============================================================
+*/
+
+function prepareLikelihood(country, kappas) {
+
+    const terms = [];
+
+    for (const o of country.obs) {
+
+        const k = kappas[o.group];
+
+        const constant = o.x === 0 ? 0 :
+
+            logGamma(o.x+k) -
+
+            logGamma(k) -
+
+            o.logFactorial;
+
+        terms.push({
+
+            x: o.x,
+
+            k,
+
+            alpha: o.alpha,
+
+            constant
+
+        });
+
+    }
+
+    return terms;
+
+}
+
+function likelihoodOfQ(q, terms) {
+
+    let result = 0;
+
+    for (const t of terms) {
+
+        const mu = t.alpha*q;
+
+        if (mu === 0) {
+
+            if (t.x > 0) return -Infinity;
+
+            continue;
+
+        }
+
+        result += t.constant -
+
+            t.k*Math.log1p(mu/t.k);
+
+        if (t.x > 0) {
+
+            result -= t.x*Math.log1p(t.k/mu);
+
+        }
+
+    }
+
+    return result;
+
+}
+
+function likelihoodOfRow(country, p, terms) {
+
+    if (p < 0 || p > 1) return -Infinity;
+
+    return likelihoodOfQ(
+
+        p*country.population,
+
+        terms
+
+    );
+
+}
+
+/*
+============================================================
+ALTERNATIVA OPTIMUMIGO PER LA DERIVAJHO
+============================================================
+*/
+
+function bestQ(country, kappas) {
+
+    if (country.upper === 0) return 0;
+
+    let left = 0;
+
+    let right = country.upper;
+
+    function score(q) {
+
+        let result = 0;
+
+        for (const o of country.obs) {
+
+            const k = kappas[o.group];
+
+            const mu = q*o.alpha;
+
+            result += k*(o.x-mu)/(k+mu);
+
+        }
+
+        return result;
+
+    }
+
+    if (score(right) >= 0) return right;
+
+    for (let i=0; i<80; i++) {
+
+        const middle = (left+right)/2;
+
+        if (middle === left || middle === right) break;
+
+        if (score(middle) > 0) {
+
+            left = middle;
+
+        } else {
+
+            right = middle;
+
+        }
+
+    }
+
+    return (left+right)/2;
+
+}
+
+/*
+============================================================
+EKVIVALENTO DE ff() EN LA R-PROGRAMO
+============================================================
+*/
+
+function fitCountry(country, kappas, solverMode) {
+
+    const terms = prepareLikelihood(country, kappas);
+
+    let p;
+
+    let q;
+
+    let likelihood;
+
+    if (solverMode === "simple") {
+
+        const result = simpleMaximize(
+
+            value => likelihoodOfRow(
+
+                country,
+
+                value,
+
+                terms
+
+            ),
+
+            0.0001,
+
+            0,
+
+            1
+
+        );
+
+        p = result.position;
+
+        q = p*country.population;
+
+        likelihood = result.value;
+
+    } else {
+
+        q = bestQ(country, kappas);
+
+        p = q/country.population;
+
+        likelihood = likelihoodOfQ(q, terms);
+
+    }
+
+    return {p, q, likelihood};
+
+}
+
+/*
+============================================================
+LOGARITMO DE LA APOSTERIORA DENSO
+============================================================
+*/
+
+function priorContribution(model, kappas) {
+
+    /*
+    post_all_ks_equal en la originala R-programo
+    ne aldonas gamma-prioron.
+
+    Ankau che permane fiksita kappa la prioro
+    ne estas bezonata por optimumigo.
+    */
+
+    if (model.mode === "common" || model.mode === "fixed") {
+
+        return 0;
+
+    }
+
+    if (model.mode === "backup" || model.repeatPrior) {
+
+        let total = 0;
+
+        for (const s of model.sources) {
+
+            total += logPrior(kappas[s.group]);
+
+        }
+
+        return total;
+
+    }
+
+    return sum(kappas.map(logPrior));
+
+}
+
+function originalObjective(model, kappas) {
+
+    if (kappas.some(k =>
+
+        !Number.isFinite(k) || k <= 0
+
+    )) return Infinity;
+
+    let result = 0;
+
+    for (const c of model.countries) {
+
+        const fit = fitCountry(
+
+            c,
+
+            kappas,
+
+            model.solverMode
+
+        );
+
+        if (!Number.isFinite(fit.likelihood)) {
+
+            return Infinity;
+
+        }
+
+        result += fit.likelihood;
+
+    }
+
+    result += priorContribution(model, kappas);
+
+    /*
+    Minimumigo de la negativa logaritmo,
+    kiel en post_some_ks_different().
+    */
+
+    return Number.isFinite(result) ? -result : Infinity;
+
+}
+
+/*
+============================================================
+OPTIMUMIGO PER NELDER-MEAD
+
+La algoritmo laboras rekte per pozitivaj kappa-valoroj.
+
+Fiksitaj komencaj valoroj estas uzataj por
+reprodukteblaj kalkuloj, anstatau hazarda rgamma().
+============================================================
+*/
+
+function nelderMead(fn, start, maxIterations = 700) {
+
+    const n = start.length;
+
+    const point = x => ({
+
+        x,
+
+        f: fn(x)
+
+    });
+
+    const simplex = [point(start.slice())];
+
+    const step = Math.max(
+
+        0.01,
+
+        0.1*Math.max(...start.map(Math.abs))
+
+    );
+
+    for (let i=0; i<n; i++) {
+
+        const x = start.slice();
+
+        x[i] += step;
+
+        simplex.push(point(x));
+
+    }
+
+    let converged = false;
+
+    let iterations = 0;
+
+    for (; iterations<maxIterations; iterations++) {
+
+        simplex.sort((a,b) => a.f-b.f);
+
+        const best = simplex[0];
+
+        const worst = simplex[n];
+
+        if (!Number.isFinite(best.f)) {
+
+            throw new Error(
+
+                "Neniu finia komenca valoro por la optimumigo."
+
+            );
+
+        }
+
+        let spread = 0;
+
+        for (let i=1; i<=n; i++) {
+
+            for (let j=0; j<n; j++) {
+
+                spread = Math.max(
+
+                    spread,
+
+                    Math.abs(simplex[i].x[j]-best.x[j]) /
+
+                    (1+Math.abs(best.x[j]))
+
+                );
+
+            }
+
+        }
+
+        if (
+
+            spread < 1e-6 &&
+
+            Math.abs(worst.f-best.f) < 1e-7
+
+        ) {
+
+            converged = true;
+
+            break;
+
+        }
+
+        const centroid = new Array(n).fill(0);
+
+        for (let i=0; i<n; i++) {
+
+            for (let j=0; j<n; j++) {
+
+                centroid[j] += simplex[i].x[j]/n;
+
+            }
+
+        }
+
+        const reflected = point(
+
+            centroid.map((v,j) => 2*v-worst.x[j])
+
+        );
+
+        if (reflected.f < best.f) {
+
+            const expanded = point(
+
+                centroid.map((v,j) =>
+
+                    v+2*(reflected.x[j]-v)
+
+                )
+
+            );
+
+            simplex[n] = expanded.f < reflected.f
+
+                ? expanded : reflected;
+
+        } else if (reflected.f < simplex[n-1].f) {
+
+            simplex[n] = reflected;
+
+        } else {
+
+            const outside = reflected.f < worst.f;
+
+            const target = outside ? reflected : worst;
+
+            const contracted = point(
+
+                centroid.map((v,j) =>
+
+                    v+0.5*(target.x[j]-v)
+
+                )
+
+            );
+
+            if (contracted.f < target.f) {
+
+                simplex[n] = contracted;
+
+            } else {
+
+                for (let i=1; i<=n; i++) {
+
+                    simplex[i] = point(
+
+                        simplex[i].x.map((v,j) =>
+
+                            best.x[j]+0.5*(v-best.x[j])
+
+                        )
+
+                    );
+
+                }
+
+            }
+
+        }
+
+    }
+
+    simplex.sort((a,b) => a.f-b.f);
+
+    return {
+
+        x: simplex[0].x,
+
+        value: simplex[0].f,
+
+        converged,
+
+        iterations
+
+    };
+
+}
+
+/*
+============================================================
+UNUDIMENSIA OPTIMUMIGO
+
+Por la komuna kappa lau:
+optimize(post_all_ks_equal,
+         interval=c(0.1,10), maximum=TRUE)
+============================================================
+*/
+
+function goldenMinimize(fn, left, right) {
+
+    const ratio = (Math.sqrt(5)-1)/2;
+
+    let a = left;
+
+    let b = right;
+
+    let c = b-ratio*(b-a);
+
+    let d = a+ratio*(b-a);
+
+    let fc = fn(c);
+
+    let fd = fn(d);
+
+    let iterations = 0;
+
+    while (b-a > 1e-8 && iterations < 120) {
+
+        if (fc <= fd) {
+
+            b = d;
+
+            d = c;
+
+            fd = fc;
+
+            c = b-ratio*(b-a);
+
+            fc = fn(c);
+
+        } else {
+
+            a = c;
+
+            c = d;
+
+            fc = fd;
+
+            d = a+ratio*(b-a);
+
+            fd = fn(d);
+
+        }
+
+        iterations++;
+
+    }
+
+    const candidates = [
+
+        left,
+
+        right,
+
+        (a+b)/2
+
+    ].map(x => ({x, value: fn(x)}));
+
+    candidates.sort((u,v) => u.value-v.value);
+
+    return {
+
+        x: [candidates[0].x],
+
+        value: candidates[0].value,
+
+        converged: b-a <= 1e-8,
+
+        iterations
+
+    };
+
+}
+
+/*
+============================================================
+OPTIMUMIGO DE KAPPA
+============================================================
+*/
+
+function estimateKappas(model) {
+
+    const n = model.groupKeys.length;
+
+    if (model.mode === "fixed") {
+
+        return {
+
+            kappas: [fixedKappa()],
+
+            converged: true,
+
+            iterations: 0,
+
+            optimized: false
+
+        };
+
+    }
+
+    if (model.mode === "backup") {
+
+        const kappas = new Array(n);
+
+        for (const s of model.sources) {
+
+            kappas[s.group] = KHAT[s.id];
+
+        }
+
+        return {
+
+            kappas,
+
+            converged: true,
+
+            iterations: 0,
+
+            optimized: false
+
+        };
+
+    }
+
+    if (model.mode === "common") {
+
+        const fit = goldenMinimize(
+
+            k => originalObjective(model, [k]),
+
+            0.1,
+
+            10
+
+        );
+
+        if (!Number.isFinite(fit.value)) {
+
+            throw new Error(
+
+                "La optimumigo de la komuna kappa malsukcesis."
+
+            );
+
+        }
+
+        return {
+
+            kappas: fit.x,
+
+            converged: fit.converged,
+
+            iterations: fit.iterations,
+
+            optimized: true
+
+        };
+
+    }
+
+    if (n > 15) {
+
+        throw new Error(
+
+            "Tro multaj libere optimumigataj parametroj. " +
+
+            "Elektu komunan au fiksitan valoron de kappa."
+
+        );
+
+    }
+
+    /*
+    La originala R-programo komencas la individuan
+    optimumigon per 1.67.
+
+    Por la grupigita optimumigo la R-programo uzas
+    hazardajn gamma-valorojn.
+
+    Chi tie estas uzataj fiksitaj komencaj punktoj,
+    por ke ripetaj kalkuloj estu reprodukteblaj.
+    */
+
+    const starts = [
+
+        new Array(n).fill(
+
+            model.mode === "individual" ? 1.67 : 1
+
+        ),
+
+        new Array(n).fill(0.5)
+
+    ];
+
+    if (model.mode === "original") {
+
+        /*
+        Tria komenca punkto proksima al la historiaj
+        parametroj. Tiuj valoroj ne estas fiksataj.
+        */
+
+        starts.push(
+
+            model.groupKeys.map(key => {
+
+                if (key === "@shared") return 3;
+
+                if (key === "lernu") return 2;
+
+                if (key === "nat") return 0.25;
+
+                return 1;
+
+            })
+
+        );
+
+    }
+
+    let best = null;
+
+    let iterations = 0;
+
+    for (const start of starts) {
+
+        const fit = nelderMead(
+
+            k => originalObjective(model, k),
+
+            start,
+
+            600+100*n
+
+        );
+
+        iterations += fit.iterations;
+
+        if (
+
+            best === null ||
+
+            fit.value < best.value ||
+
+            (
+
+                fit.converged && !best.converged &&
+
+                Math.abs(fit.value-best.value) < 1e-7
+
+            )
+
+        ) {
+
+            best = fit;
+
+        }
+
+    }
+
+    if (!best || !Number.isFinite(best.value)) {
+
+        throw new Error(
+
+            "La numerika optimumigo ne sukcesis."
+
+        );
+
+    }
+
+    return {
+
+        kappas: best.x,
+
+        converged: best.converged,
+
+        iterations,
+
+        optimized: true
+
+    };
+
+}
+
+/*
+============================================================
+FINA TAKSO KAJ AKORDIGADO
+============================================================
+*/
+
+function fitOriginal(model) {
+
+    const optimization = estimateKappas(model);
+
+    const kappas = optimization.kappas;
+
+    const fitted = [];
+
+    const calibration = [];
+
+    let totalQ = 0;
+
+    let totalLikelihood = 0;
+
+    let zeroCountries = 0;
+
+    let upperBoundary = 0;
+
+    for (const c of model.countries) {
+
+        const result = fitCountry(
+
+            c,
+
+            kappas,
+
+            model.solverMode
+
+        );
+
+        const p = result.p;
+
+        const q = result.q;
+
+        if (
+
+            !Number.isFinite(q) ||
+
+            !Number.isFinite(result.likelihood)
+
+        ) {
+
+            throw new Error(
+
+                "Nevalida modela rezulto por " + c.name
+
+            );
+
+        }
+
+        totalQ += q;
+
+        totalLikelihood += result.likelihood;
+
+        if (q === 0) zeroCountries++;
+
+        if (p >= 1-1e-12) upperBoundary++;
+
+        fitted.push({
+
+            code: c.code,
+
+            name: c.name,
+
+            population: c.population,
+
+            populationMillions: c.populationMillions,
+
+            census: c.census,
+
+            observations: c.obs.length,
+
+            p,
+
+            q,
+
+            likelihood: result.likelihood
+
+        });
+
+        if (c.selected) {
+
+            if (!(q > 0)) {
+
+                throw new Error(
+
+                    "La por-akordigada lando " + c.name +
+
+                    " havas nulan modelan nombron."
+
+                );
+
+            }
+
+            calibration.push({
+
+                code: c.code,
+
+                name: c.name,
+
+                m: c.census,
+
+                p,
+
+                q,
+
+                b: c.census/q
+
+            });
+
+        }
+
+    }
+
+    if (!calibration.length || !(totalQ > 0)) {
+
+        throw new Error(
+
+            "Ne eblas determini la skalfaktoron."
+
+        );
+
+    }
+
+    /*
+    En la R-programo:
+
+    scal = mean(ns/(ps*Ns))
+
+    Ns tie estas esprimita en milionoj.
+
+    En chi tiu programo q = p*N, kie N estas
+    esprimita en individuaj personoj.
+
+    Sekve:
+    scal = b*1000000.
+    */
+
+    const b = mean(calibration.map(c => c.b));
+
+    const scal = b*1e6;
+
+    const M = b*totalQ;
+
+    const prior = priorContribution(model, kappas);
+
+    for (const c of fitted) {
+
+        c.speakers = b*c.q;
+
+        c.density = scal*c.p;
+
+        c.proportion = c.speakers/M;
+
+        c.share = 100*c.proportion;
+
+        c.mapValue = Math.sqrt(c.density);
+
+    }
+
+    return {
+
+        M,
+
+        b,
+
+        scal,
+
+        totalQ,
+
+        calibration,
+
+        fitted,
+
+        kappas,
+
+        totalLikelihood,
+
+        prior,
+
+        objective: totalLikelihood+prior,
+
+        converged: optimization.converged,
+
+        iterations: optimization.iterations,
+
+        optimized: optimization.optimized,
+
+        zeroCountries,
+
+        upperBoundary
+
+    };
+
+}
+
+/*
+============================================================
+KOMUNA PREZENTO DE LA REZULTOJ
+============================================================
+*/
+
+function mainResult(M, description) {
+
+    if (!Number.isFinite(M) || M <= 0) {
+
+        throw new Error(
+
+            "Ne eblas determini pozitivan finian rezulton."
+
+        );
+
+    }
+
+    let html = '<div class="result">';
+
+    html += "<div>Takso de la tutmonda nombro " +
+
+        "de Esperanto-parolantoj</div>";
+
+    html += '<div class="big">' + fmt(M) + '</div>';
+
+    html += "<div>personoj</div>";
+
+    html += "<p>Modela valoro: " + fmt(M, 3) + "</p>";
+
+    html += "<p>" + esc(description) + "</p>";
+
+    html += '<div class="small">Referenca jaro: ' +
+
+        esc($("year").value || "Nedifinita") +
+
+        "</div></div>";
+
+    const population = num(
+
+        $("worldPopulation").value,
+
+        "monda loghantaro",
+
+        true
+
+    );
+
+    if (population !== null) {
+
+        if (population <= 0 || M > population) {
+
+            throw new Error(
+
+                "La takso superas la enskribitan " +
+
+                "mondan loghantaron au tiu loghantaro estas nula."
+
+            );
+
+        }
+
+        html += table(
+
+            ["Grando", "Valoro"],
+
+            [
+
+                ["Monda loghantaro", fmt(population)],
+
+                [
+
+                    "Parolantoj en miliono da loghantoj",
+
+                    fmt(M/population*1e6, 4)
+
+                ],
+
+                [
+
+                    "Procentvaloro de la monda loghantaro",
+
+                    fmt(M/population*100, 8) + " %"
+
+                ],
+
+                [
+
+                    "Unu Esperanto-parolanto en proksimume",
+
+                    fmt(population/M) + " loghantoj"
+
+                ]
+
+            ]
+
+        );
+
+    }
+
+    if (
+
+        $("year").value.trim() === "2016" &&
+
+        ["A1", "A2"].includes($("method").value)
+
+    ) {
+
+        html += "<h3>Komparo kun la historia SVN-rezulto</h3>";
+
+        html += table(
+
+            ["Grando", "Valoro"],
+
+            [
+
+                ["Publikigita SVN-takso", fmt(REFERENCE, 1)],
+
+                ["Nuna kalkulita takso", fmt(M, 3)],
+
+                ["Diferenco", fmt(M-REFERENCE, 3)],
+
+                [
+
+                    "Absoluta diferenco",
+
+                    fmt(Math.abs(M-REFERENCE), 3)
+
+                ],
+
+                [
+
+                    "Relativa diferenco",
+
+                    percent(100*(M/REFERENCE-1))
+
+                ]
+
+            ]
+
+        );
+
+        html += info(
+
+            "Historiaj intervaloj publikigitaj de Nielsen: " +
+
+            "59 077–68 176 kun konata skalfaktoro kaj " +
+
+            "31 460–183 420 kun konsidero de la " +
+
+            "malcerteco de la skalfaktoro. " +
+
+            "Tiuj intervaloj ne estas rekalkulitaj " +
+
+            "el la nunaj datumoj."
+
+        );
+
+    }
+
+    return html;
+
+}
+
+/*
+============================================================
+PREZENTO DE LA REZULTOJ DE METODO A2
+============================================================
+*/
+
+function calculateA2() {
+
+    const model = prepareOriginal();
+
+    const fit = fitOriginal(model);
+
+    let html = mainResult(
+
+        fit.M,
+
+        "Metodo A2: rekonstruo de la SVN-modelo."
+
+    );
+
+    html += "<h3>Uzitaj agordoj</h3>";
+
+    const kappaDescriptions = {
+
+        original: "Grupigita optimumigo lau Nielsen",
+
+        backup: "Historiaj valoroj khatbackup",
+
+        individual: "Aparta kappa por chiu fonto",
+
+        common: "Komuna optimumigita kappa sen prioro",
+
+        fixed: "Mane fiksita komuna kappa"
+
+    };
+
+    html += table(
+
+        ["Agordo", "Elektita metodo"],
+
+        [
+
+            [
+
+                "Alfa",
+
+                model.alphaMode === "means"
+
+                    ? "Normaligitaj meznombroj lau la R-programo"
+
+                    : "Normaligitaj sumoj lau la artikolo"
+
+            ],
+
+            [
+
+                "Kappa",
+
+                kappaDescriptions[model.mode]
+
+            ],
+
+            [
+
+                "Landaj parametroj p",
+
+                model.solverMode === "simple"
+
+                    ? "simple_maximize.R"
+
+                    : "Dusekca serchado"
+
+            ],
+
+            [
+
+                "Gamma-prioro",
+
+                ["common","fixed"].includes(model.mode)
+
+                    ? "Ne uzata"
+
+                    : model.repeatPrior || model.mode === "backup"
+
+                        ? "Unufoje por chiu fonto"
+
+                        : "Unufoje por chiu malsama parametro"
+
+            ]
+
+        ]
+
+    );
+
+    if (!fit.converged) {
+
+        html += warning(
+
+            "La optimumigo ne atingis la elektitan " +
+
+            "precizecon. Interpretu la rezulton kun singardo."
+
+        );
+
+    }
+
+    if (model.mode === "individual") {
+
+        html += warning(
+
+            "Nielsen raportis konverghajn problemojn " +
+
+            "che la senlimiga optimumigo de la ses " +
+
+            "apartaj kappa-parametroj."
+
+        );
+
+    }
+
+    if (model.mode === "backup") {
+
+        html += info(
+
+            "La kappa-parametroj ne estis rekalkulitaj. " +
+
+            "Estas uzataj la valoroj khatbackup " +
+
+            "el la originala R-programo."
+
+        );
+
+    }
+
+    if (
+
+        model.mode === "common" &&
+
+        (
+
+            fit.kappas[0] <= 0.100001 ||
+
+            fit.kappas[0] >= 9.999999
+
+        )
+
+    ) {
+
+        html += warning(
+
+            "La komuna kappa atingis limon de " +
+
+            "la serchintervalo [0,1; 10]."
+
+        );
+
+    }
+
+    if (fit.calibration.length < 4) {
+
+        html += warning(
+
+            "Estas uzataj malpli ol kvar por-akordiadaj landoj. " +
+
+            "La rezulto povas esti tre sentema al ilia elekto."
+
+        );
+
+    }
+
+    if (model.missingCountries > 0) {
+
+        html += warning(
+
+            "Por " + model.missingCountries +
+
+            " landoj mankas chiuj elektitaj membrokvantoj. " +
+
+            "Tiuj landoj ne estas inkluzivitaj en la sumo."
+
+        );
+
+    }
+
+    if (fit.upperBoundary > 0) {
+
+        html += warning(
+
+            "Por " + fit.upperBoundary +
+
+            " landoj la parametro p atingis la supran limon 1."
+
+        );
+
+    }
+
+    if (fit.fitted.some(c => c.speakers > c.population)) {
+
+        html += warning(
+
+            "Por almenau unu lando la akordita takso " +
+
+            "superas la loghantaron. Kontrolu la datumojn " +
+
+            "kaj la taugecon de la modelo."
+
+        );
+
+    }
+
+    const originalSet =
+
+        model.sources.length === HISTORICAL_IDS.length &&
+
+        HISTORICAL_IDS.every(id =>
+
+            model.sources.some(s => s.id === id)
+
+        );
+
+    if (!originalSet) {
+
+        html += warning(
+
+            "La elektitaj fontoj diferencas de la ses " +
+
+            "originalaj fontoj de Nielsen. La rezulto " +
+
+            "ne estas rekta reprodukto de la historia modelo."
+
+        );
+
+    }
+
+    const originalCalibration =
+
+        fit.calibration.length === ORIGINAL_SELECTED.length &&
+
+        ORIGINAL_SELECTED.every(code =>
+
+            fit.calibration.some(c => c.code === code)
+
+        );
+
+    if (!originalCalibration) {
+
+        html += warning(
+
+            "La elektitaj por-akordigadaj landoj diferencas " +
+
+            "de la originala elekto de Nielsen."
+
+        );
+
+    }
+
+    html += "<h3>Teknikaj rezultoj</h3>";
+
+    html += table(
+
+        ["Grando", "Valoro"],
+
+        [
+
+            [
+
+                "Nombro de konsiderataj landoj",
+
+                fmt(model.countries.length)
+
+            ],
+
+            [
+
+                "Nombro de fontoj",
+
+                fmt(model.sources.length)
+
+            ],
+
+            [
+
+                "Nombro de konataj observoj",
+
+                fmt(model.observations)
+
+            ],
+
+            [
+
+                "Sumo de la membrokvantoj",
+
+                fmt(model.grandTotal)
+
+            ],
+
+            [
+
+                "Sumo de la alfa-parametroj",
+
+                fmt(sum(model.sources.map(s => s.alpha)), 12)
+
+            ],
+
+            [
+
+                "Nombro de kappa-grupoj",
+
+                fmt(model.groupKeys.length)
+
+            ],
+
+            [
+
+                "Landoj kun nula modela nombro",
+
+                fmt(fit.zeroCountries)
+
+            ],
+
+            [
+
+                "Sumo de la neskalitaj nombroj q(i)",
+
+                fmt(fit.totalQ, 8)
+
+            ],
+
+            [
+
+                "Komuna skalfaktoro b",
+
+                fmt(fit.b, 10)
+
+            ],
+
+            [
+
+                "Skalfaktoro scal lau la R-programo",
+
+                fmt(fit.scal, 8)
+
+            ],
+
+            [
+
+                "Nombro de por-akodigadaj landoj",
+
+                fmt(fit.calibration.length)
+
+            ],
+
+            [
+
+                "Sumo de la logaritmaj vershajnoj",
+
+                fmt(fit.totalLikelihood, 8)
+
+            ],
+
+            [
+
+                "Kontribuo de la gamma-prioro",
+
+                fmt(fit.prior, 8)
+
+            ],
+
+            [
+
+                "Logaritma celfunkcio",
+
+                fmt(fit.objective, 8)
+
+            ],
+
+            [
+
+                "Nombro de optimumigaj iteracioj",
+
+                fmt(fit.iterations)
+
+            ],
+
+            [
+
+                "Optimumigo de kappa",
+
+                !fit.optimized
+
+                    ? "Ne farita"
+
+                    : fit.converged
+
+                        ? "Konverghis"
+
+                        : "Ne konverghis"
+
+            ]
+
+        ]
+
+    );
+
+    /*
+    Alfa kaj kappa lau fonto.
+    */
+
+    html += "<h3>Parametroj de la organizoj</h3>";
+
+    html += table(
+
+        [
+
+            "Fonto",
+
+            "Sumo",
+
+            "Konataj landoj",
+
+            "Meznombro",
+
+            "Alfa",
+
+            "Kappa",
+
+            "Historia kappa",
+
+            "Diferenco de kappa"
+
+        ],
+
+        model.sources.map(s => {
+
+            const k = fit.kappas[s.group];
+
+            const historical = Object.hasOwn(KHAT, s.id)
+
+                ? KHAT[s.id] : null;
+
+            return [
+
+                s.name,
+
+                fmt(s.total),
+
+                fmt(s.known),
+
+                fmt(s.mean, 7),
+
+                fmt(s.alpha, 10),
+
+                fmt(k, 8),
+
+                historical === null
+
+                    ? "—" : fmt(historical, 7),
+
+                historical === null
+
+                    ? "—" : fmt(k-historical, 8)
+
+            ];
+
+        })
+
+    );
+
+    html += info(
+
+        "Alfa estas la normaligita pezo de la koncerna " +
+
+        "fonto. Kappa determinas la permesatan disperson " +
+
+        "chirkau la atendata membrokvanto."
+
+    );
+
+    /*
+    Komparo de la du manieroj kalkuli alfa.
+    */
+
+    const meanDenominator = sum(
+
+        model.sources.map(s => s.mean)
+
+    );
+
+    html += "<h3>Komparo de la du difinoj de alfa</h3>";
+
+    html += table(
+
+        [
+
+            "Fonto",
+
+            "Alfa lau R-programo",
+
+            "Alfa lau artikolo",
+
+            "Diferenco"
+
+        ],
+
+        model.sources.map(s => {
+
+            const byMean = s.mean/meanDenominator;
+
+            const bySum = s.total/model.grandTotal;
+
+            return [
+
+                s.name,
+
+                fmt(byMean, 10),
+
+                fmt(bySum, 10),
+
+                fmt(byMean-bySum, 10)
+
+            ];
+
+        })
+
+    );
+
+    /*
+    Akordigado.
+    */
+
+    html += "<h3>Akordigado per la popolaj censoj</h3>";
+
+    html += table(
+
+        [
+
+            "Lando",
+
+            "Censo",
+
+            "Parametro p",
+
+            "Neskalita q",
+
+            "Skalfaktoro b(i)",
+
+            "Modela nombro",
+
+            "Monda takso nur lau tiu lando"
+
+        ],
+
+        fit.calibration.map(c => [
+
+            c.name,
+
+            fmt(c.m),
+
+            scientific(c.p),
+
+            fmt(c.q, 5),
+
+            fmt(c.b, 9),
+
+            fmt(c.q*fit.b, 2),
+
+            fmt(c.b*fit.totalQ, 2)
+
+        ])
+
+    );
+
+    html += info(
+
+        "La fina skalfaktoro estas la aritmetika " +
+
+        "meznombro de la unuopaj skalfaktoroj. " +
+
+        "La monda takso estas tiu meznombro multiplikita " +
+
+        "per la sumo de la neskalitaj landaj nombroj."
+
+    );
+
+    if (fit.calibration.length > 1) {
+
+        html += "<h3>Influo de la por-akordigadaj landoj</h3>";
+
+        html += "<p>Por chiu linio la montrata lando " +
+
+            "estas forlasita el la akordigado.</p>";
+
+        const rows = [];
+
+        for (const c of fit.calibration) {
+
+            const others = fit.calibration.filter(
+
+                o => o.code !== c.code
+
+            );
+
+            const alternativeB = mean(
+
+                others.map(o => o.b)
+
+            );
+
+            const M = alternativeB*fit.totalQ;
+
+            rows.push([
+
+                c.name,
+
+                fmt(M, 2),
+
+                percent(100*(M/fit.M-1))
+
+            ]);
+
+        }
+
+        html += table(
+
+            [
+
+                "Forlasita lando",
+
+                "Nova monda takso",
+
+                "Shangho"
+
+            ],
+
+            rows
+
+        );
+
+    }
+
+    /*
+    Alternativaj skalfaktoroj.
+    */
+
+    const factors = fit.calibration.map(c => c.b)
+
+        .sort((a,b) => a-b);
+
+    const n = factors.length;
+
+    const median = n%2
+
+        ? factors[(n-1)/2]
+
+        : (factors[n/2-1]+factors[n/2])/2;
+
+    const geometric = Math.exp(
+
+        mean(factors.map(b => Math.log(b)))
+
+    );
+
+    html += "<h3>Alternativaj manieroj de akordigado</h3>";
+
+    html += table(
+
+        ["Metodo", "Tutmonda takso"],
+
+        [
+
+            [
+
+                "Aritmetika meznombro lau Nielsen",
+
+                fmt(fit.M, 2)
+
+            ],
+
+            [
+
+                "Geometria meznombro",
+
+                fmt(geometric*fit.totalQ, 2)
+
+            ],
+
+            [
+
+                "Mediano",
+
+                fmt(median*fit.totalQ, 2)
+
+            ]
+
+        ]
+
+    );
+
+    html += warning(
+
+        "La alternativaj meznombroj estas montrataj, " +
+
+        "nur por esplori la sentivecon de la rezulto. " +
+
+        "Ili ne estas konfidaj intervaloj."
+
+    );
+
+    /*
+    Landaj rezultoj kaj rangoj.
+    */
+
+    const landResults = fit.fitted.slice();
+
+    /*
+    La R-programo uzas la ordon de p.
+    Char la skalfaktoro estas komuna,
+    tio egalas al ordigo lau la denso.
+    */
+
+    landResults.sort(
+
+        (a,b) => b.p-a.p
+
+    );
+
+    landResults.forEach((c,i) => {
+
+        c.densityRank = i+1;
+
+    });
+
+    const absoluteOrder = landResults.slice().sort(
+
+        (a,b) => b.speakers-a.speakers
+
+    );
+
+    absoluteOrder.forEach((c,i) => {
+
+        c.speakerRank = i+1;
+
+    });
+
+    const alphabeticalOrder = landResults.slice().sort(
+
+        (a,b) => a.name.localeCompare(b.name, "eo")
+
+    );
+
+    /*
+    Historia komparo, nur kiel diagnozo.
+    */
+
+    if ($("year").value.trim() === "2016") {
+
+        const referenceRows = [];
+
+        for (const [code, ref] of Object.entries(LAND_REFERENCE)) {
+
+            const c = landResults.find(v => v.code === code);
+
+            if (!c) continue;
+
+            referenceRows.push([
+
+                c.name,
+
+                fmt(ref[0], 2),
+
+                fmt(c.density, 3),
+
+                fmt(ref[1], 1),
+
+                fmt(c.speakers, 3),
+
+                fmt(c.speakers-ref[1], 3),
+
+                ref[1] > 0
+
+                    ? percent(100*(c.speakers/ref[1]-1))
+
+                    : "—"
+
+            ]);
+
+        }
+
+        html += details(
+
+            "Komparo kun publikigitaj landaj rezultoj de 2016",
+
+            info(
+
+                "La referencaj valoroj estas prenitaj el " +
+
+                "la artikolo de Nielsen. Ili ne influas " +
+
+                "la optimumigon au akordigadon."
+
+            ) +
+
+            table(
+
+                [
+
+                    "Lando",
+
+                    "Historia denso",
+
+                    "Kalkulita denso",
+
+                    "Historia nombro",
+
+                    "Kalkulita nombro",
+
+                    "Diferenco",
+
+                    "Relativa diferenco"
+
+                ],
+
+                referenceRows
+
+            )
+
+        );
+
+    }
+
+    html += "<h3>Esperanto-parolantoj en la unuopaj landoj</h3>";
+
+    html += info(
+
+        "La tabeloj enhavas " + landResults.length +
+
+        " landojn kaj teritoriojn. Denso signifas " +
+
+        "la nombron de Esperanto-parolantoj en unu miliono " +
+
+        "da loghantoj. Proporcio estas la parto de la lando " +
+
+        "en la tutmonda nombro."
+
+    );
+
+    /*
+    Tabelo lau denso.
+    */
+
+    html += details(
+
+        "Landoj lau la denso de Esperanto-parolantoj",
+
+        table(
+
+            [
+
+                "Rango",
+
+                "Lando",
+
+                "Kodo",
+
+                "Loghantaro",
+
+                "Denso",
+
+                "Esperanto-parolantoj",
+
+                "Proporcio",
+
+                "Monda procentvaloro",
+
+                "Rango lau nombro",
+
+                "Censo"
+
+            ],
+
+            landResults.map(c => [
+
+                c.densityRank,
+
+                c.name,
+
+                c.code,
+
+                fmt(c.population),
+
+                fmt(c.density, 3),
+
+                fmt(c.speakers, 1),
+
+                fmt(c.proportion, 7),
+
+                fmt(c.share, 5) + " %",
+
+                c.speakerRank,
+
+                c.census === null ? "—" : fmt(c.census)
+
+            ]),
+
+            true
+
+        ),
+
+        true
+
+    );
+
+    /*
+    Tabelo lau absoluta nombro.
+    */
+
+    html += details(
+
+        "Landoj lau la absoluta nombro de Esperanto-parolantoj",
+
+        table(
+
+            [
+
+                "Rango",
+
+                "Lando",
+
+                "Kodo",
+
+                "Esperanto-parolantoj",
+
+                "Monda procentvaloro",
+
+                "Denso",
+
+                "Rango lau denso"
+
+            ],
+
+            absoluteOrder.map(c => [
+
+                c.speakerRank,
+
+                c.name,
+
+                c.code,
+
+                fmt(c.speakers, 1),
+
+                fmt(c.share, 5) + " %",
+
+                fmt(c.density, 3),
+
+                c.densityRank
+
+            ]),
+
+            true
+
+        )
+
+    );
+
+    /*
+    Alfabeta tabelo.
+    */
+
+    html += details(
+
+        "Alfabeta listo de la landoj",
+
+        table(
+
+            [
+
+                "Lando",
+
+                "Kodo",
+
+                "Esperanto-parolantoj",
+
+                "Denso",
+
+                "Monda procentvaloro",
+
+                "Rango lau nombro",
+
+                "Rango lau denso"
+
+            ],
+
+            alphabeticalOrder.map(c => [
+
+                c.name,
+
+                c.code,
+
+                fmt(c.speakers, 1),
+
+                fmt(c.density, 3),
+
+                fmt(c.share, 5) + " %",
+
+                c.speakerRank,
+
+                c.densityRank
+
+            ]),
+
+            true
+
+        )
+
+    );
+
+    /*
+    Internaj parametroj de chiuj landoj.
+    */
+
+    html += details(
+
+        "Landaj parametroj p, q kaj logaritmaj vershajnoj",
+
+        table(
+
+            [
+
+                "Lando",
+
+                "Kodo",
+
+                "Observoj",
+
+                "p",
+
+                "q = N × p",
+
+                "ln L(i)",
+
+                "scal × p",
+
+                "√denso"
+
+            ],
+
+            alphabeticalOrder.map(c => [
+
+                c.name,
+
+                c.code,
+
+                c.observations,
+
+                scientific(c.p, 10),
+
+                fmt(c.q, 8),
+
+                fmt(c.likelihood, 8),
+
+                fmt(c.density, 8),
+
+                fmt(c.mapValue, 8)
+
+            ]),
+
+            true
+
+        )
+
+    );
+
+    /*
+    Kontrolaj sumoj.
+    */
+
+    const controlSum = sum(
+
+        landResults.map(c => c.speakers)
+
+    );
+
+    const proportionSum = sum(
+
+        landResults.map(c => c.proportion)
+
+    );
+
+    html += "<h3>Kontrolo de la landaj rezultoj</h3>";
+
+    html += table(
+
+        ["Kontrola grando", "Valoro"],
+
+        [
+
+            [
+
+                "Nombro de landoj kaj teritorioj",
+
+                fmt(landResults.length)
+
+            ],
+
+            [
+
+                "Sumo de la landaj taksoj",
+
+                fmt(controlSum, 8)
+
+            ],
+
+            [
+
+                "Rekte kalkulita tutmonda nombro",
+
+                fmt(fit.M, 8)
+
+            ],
+
+            [
+
+                "Absoluta diferenco",
+
+                scientific(Math.abs(controlSum-fit.M))
+
+            ],
+
+            [
+
+                "Sumo de la proporcioj",
+
+                fmt(proportionSum, 12)
+
+            ],
+
+            [
+
+                "Sumo de la mondaj procentvaloroj",
+
+                fmt(proportionSum*100, 8) + " %"
+
+            ]
+
+        ]
+
+    );
+
+    if (
+
+        Math.abs(controlSum-fit.M) <
+
+            Math.max(0.000001, fit.M*1e-10) &&
+
+        Math.abs(proportionSum-1) < 1e-10
+
+    ) {
+
+        html += success(
+
+            "La interna sumkontrolo sukcesis. " +
+
+            "La sumo de la landaj taksoj egalas al " +
+
+            "la tutmonda takso, krom sensignifaj " +
+
+            "rondigaj eraroj."
+
+        );
+
+    } else {
+
+        html += warning(
+
+            "La interna sumkontrolo ne sukcesis. " +
+
+            "Necesas kontroli la kalkuladon."
+
+        );
+
+    }
+
+    html += warning(
+
+        "La interna sumkontrolo ne pruvas la ghustecon " +
+
+        "de la statistikaj supozoj. La landaj rezultoj " +
+
+        "estas modelaj taksoj, ne ekzakte konataj nombroj " +
+
+        "de personoj. La malcerteco povas esti granda, " +
+
+        "precipe che malmultaj observoj."
+
+    );
+
+    html += warning(
+
+        "La du disponeblaj R-programoj ne enhavas " +
+
+        "la kompletan procedon por la bajesia ripeta " +
+
+        "specimenado. Tial por la nunaj datumoj " +
+
+        "ne estas kalkulitaj novaj konfidaj intervaloj."
+
+    );
+
+    lastLandResults = landResults;
+
+    return html;
+
+}
+
+/*
+============================================================
+METODOJ A1 KAJ C
+UNUDIMENSIA NEGATIVA BINOMIALA MODELO
+============================================================
+*/
+
+function simpleNB(obs, k, mode, minimum = 1) {
+
+    if (!obs.length) {
+
+        throw new Error(
+
+            "Ne ekzistas uzeblaj observoj."
+
+        );
+
+    }
+
+    if (!obs.some(o => o.x > 0)) {
+
+        throw new Error(
+
+            "Chiuj observoj estas nulaj. " +
+
+            "Ne eblas determini fidindan pozitivan takson."
+
+        );
+
+    }
+
+    function score(logM) {
+
+        const M = Math.exp(logM);
+
+        let total = 0;
+
+        for (const o of obs) {
+
+            const mu = mode === "A1"
+
+                ? o.a/M
+
+                : o.a*M;
+
+            total += k*(o.x-mu)/(k+mu);
+
+        }
+
+        return mode === "A1" ? total : -total;
+
+    }
+
+    let left = Math.log(Math.max(1e-12, minimum));
+
+    let right = Math.log(1e15);
+
+    if (left >= right) {
+
+        throw new Error(
+
+            "La malsupra limo estas tro granda."
+
+        );
+
+    }
+
+    if (score(left) >= 0) {
+
+        return {
+
+            value: minimum,
+
+            boundary: true
+
+        };
+
+    }
+
+    if (score(right) <= 0) {
+
+        throw new Error(
+
+            "La serchata takso estas tro granda " +
+
+            "au ne estas identigebla."
+
+        );
+
+    }
+
+    for (let i=0; i<120; i++) {
+
+        const middle = (left+right)/2;
+
+        if (score(middle) > 0) {
+
+            right = middle;
+
+        } else {
+
+            left = middle;
+
+        }
+
+    }
+
+    return {
+
+        value: Math.exp((left+right)/2),
+
+        boundary: false
+
+    };
+
+}
+
+/*
+============================================================
+SENTIVECO RILATE AL KAPPA
+============================================================
+*/
+
+function sensitivity(obs, mode, minimum, current) {
+
+    const values = [
+
+        0.1, 0.25, 0.5, 1, 2, 5,
+
+        10, 50, 100, 1000, current
+
+    ];
+
+    const unique = [...new Set(values)]
+
+        .sort((a,b) => a-b);
+
+    const rows = [];
+
+    for (const k of unique) {
+
+        try {
+
+            const fit = simpleNB(obs, k, mode, minimum);
+
+            rows.push([
+
+                String(k).replace(".", ",") +
+
+                    (k === current ? " (elektita)" : ""),
+
+                fmt(fit.value, 1)
+
+            ]);
+
+        } catch {
+
+            rows.push([
+
+                String(k).replace(".", ","),
+
+                "Ne kalkulebla"
+
+            ]);
+
+        }
+
+    }
+
+    return (
+
+        "<h3>Influo de la elektita valoro de kappa</h3>" +
+
+        table(["Kappa", "Tutmonda takso"], rows) +
+
+        info(
+
+            "Grandaj diferencoj indikas fortan dependecon " +
+
+            "de la elektita dispersa parametro. " +
+
+            "La tabelo ne montras konfidan intervalon."
+
+        )
+
+    );
+
+}
+
+/*
+============================================================
+METODO A1
+============================================================
+*/
+
+function calculateA1() {
+
+    const k = fixedKappa();
+
+    const obs = [];
+
+    const used = [];
+
+    const ignored = [];
+
+    const sources = activeSources().map(s => ({
+
+        id: s.id,
+
+        name: s.name,
+
+        world: worldCount(s)
+
+    }));
+
+    if (!sources.length) {
+
+        throw new Error("Elektu almenau unu fonton.");
+
+    }
+
+    for (const s of sources) {
+
+        if (!(s.world > 0)) {
+
+            throw new Error(
+
+                "Mankas pozitiva tutmonda membrokvanto por " +
+
+                s.name + "."
+
+            );
+
+        }
+
+    }
+
+    const sourceSums = new Map();
+
+    for (const c of data.countries) {
+
+        if (!c.calibration || !c.selected) continue;
+
+        const m = positive(
+
+            c.census,
+
+            "censa nombro de " + c.name,
+
+            true
+
+        );
+
+        let count = 0;
+
+        for (const s of sources) {
+
+            const x = num(
+
+                c.values[s.id],
+
+                c.name + ", " + s.name,
+
+                true
+
+            );
+
+            if (x === null) continue;
+
+            const total = (sourceSums.get(s.id) || 0)+x;
+
+            if (total > s.world) {
+
+                throw new Error(
+
+                    "La sumo de la akordadaj nombroj de " +
+
+                    s.name +
+
+                    " superas la tutmondan nombron."
+
+                );
+
+            }
+
+            sourceSums.set(s.id, total);
+
+            obs.push({
+
+                code: c.code,
+
+                country: c.name,
+
+                source: s.name,
+
+                sourceId: s.id,
+
+                m,
+
+                world: s.world,
+
+                x,
+
+                a: s.world*m
+
+            });
+
+            count++;
+
+        }
+
+        if (count) {
+
+            used.push({
+
+                code: c.code,
+
+                name: c.name,
+
+                m
+
+            });
+
+        } else {
+
+            ignored.push(c.name);
+
+        }
+
+    }
+
+    const minimum = Math.max(
+
+        1,
+
+        sum(used.map(c => c.m))
+
+    );
+
+    const fit = simpleNB(obs, k, "A1", minimum);
+
+    const M = fit.value;
+
+    let html = mainResult(
+
+        M,
+
+        "Metodo A1: simpligita tutmonda modelo."
+
+    );
+
+    if (used.length < 4) {
+
+        html += warning(
+
+            "Malpli ol kvar por-akordigadaj landoj estas uzataj. " +
+
+            "La rezulto povas esti malstabila."
+
+        );
+
+    }
+
+    if (ignored.length) {
+
+        html += warning(
+
+            "Sen uzeblaj membrokvantoj: " +
+
+            ignored.join(", ") + "."
+
+        );
+
+    }
+
+    if (fit.boundary) {
+
+        html += warning(
+
+            "La takso atingis la malsupran limon " +
+
+            "determinitan de la censaj nombroj."
+
+        );
+
+    }
+
+    html += table(
+
+        ["Grando", "Valoro"],
+
+        [
+
+            ["Uzitaj por-akordigadaj landoj", fmt(used.length)],
+
+            ["Uzitaj observoj", fmt(obs.length)],
+
+            ["Elektita kappa", fmt(k, 6)]
+
+        ]
+
+    );
+
+    html += "<h3>Unuopaj observoj kaj taksoj</h3>";
+
+    html += table(
+
+        [
+
+            "Lando",
+
+            "Fonto",
+
+            "Censo",
+
+            "Tutmonda membrokvanto",
+
+            "Landa membrokvanto",
+
+            "Atendata landa nombro",
+
+            "Unuopa monda takso"
+
+        ],
+
+        obs.map(o => [
+
+            o.country,
+
+            o.source,
+
+            fmt(o.m),
+
+            fmt(o.world),
+
+            fmt(o.x),
+
+            fmt(o.a/M, 3),
+
+            o.x > 0 ? fmt(o.a/o.x) : "Ne finia"
+
+        ])
+
+    );
+
+    function subsetResult(subset, lowerLimit) {
+
+        try {
+
+            const value = simpleNB(
+
+                subset,
+
+                k,
+
+                "A1",
+
+                lowerLimit
+
+            ).value;
+
+            return [
+
+                fmt(value, 1),
+
+                percent(100*(value/M-1))
+
+            ];
+
+        } catch {
+
+            return ["Ne kalkulebla", "—"];
+
+        }
+
+    }
+
+    html += "<h3>Takso lau chiu aparta organizo</h3>";
+
+    const sourceRows = [];
+
+    for (const s of sources) {
+
+        const subset = obs.filter(
+
+            o => o.sourceId === s.id
+
+        );
+
+        if (!subset.length) continue;
+
+        sourceRows.push([
+
+            s.name,
+
+            fmt(subset.length),
+
+            ...subsetResult(subset, minimum)
+
+        ]);
+
+    }
+
+    html += table(
+
+        ["Organizo", "Observoj", "Monda takso", "Shangho"],
+
+        sourceRows
+
+    );
+
+    if (used.length > 1) {
+
+        html += "<h3>Influo de la por-akordigadaj landoj</h3>";
+
+        const rows = [];
+
+        for (const c of used) {
+
+            const subset = obs.filter(
+
+                o => o.code !== c.code
+
+            );
+
+            rows.push([
+
+                c.name,
+
+                ...subsetResult(
+
+                    subset,
+
+                    Math.max(1, minimum-c.m)
+
+                )
+
+            ]);
+
+        }
+
+        html += table(
+
+            ["Forlasita lando", "Nova monda takso", "Shangho"],
+
+            rows
+
+        );
+
+    }
+
+    if (sources.length > 1) {
+
+        html += "<h3>Influo de la unuopaj organizoj</h3>";
+
+        const rows = [];
+
+        for (const s of sources) {
+
+            const subset = obs.filter(
+
+                o => o.sourceId !== s.id
+
+            );
+
+            if (subset.length === obs.length) continue;
+
+            rows.push([
+
+                s.name,
+
+                ...subsetResult(subset, minimum)
+
+            ]);
+
+        }
+
+        html += table(
+
+            [
+
+                "Forlasita organizo",
+
+                "Nova monda takso",
+
+                "Shangho"
+
+            ],
+
+            rows
+
+        );
+
+    }
+
+    html += sensitivity(obs, "A1", minimum, k);
+
+    html += warning(
+
+        "La simpligita metodo ne estas matematike " +
+
+        "identa al la originala SVN-modelo. " +
+
+        "La rezultoj de A1 kaj A2 povas esti malsamaj."
+
+    );
+
+    return html;
+
+}
+
+/*
+============================================================
+METODO B: KAPTO KAJ REKAPTO
+============================================================
+*/
+
+function calculateB() {
+
+    const A = positive(
+
+        $("captureA").value,
+
+        "unua listo",
+
+        true
+
+    );
+
+    const B = positive(
+
+        $("captureB").value,
+
+        "dua listo",
+
+        true
+
+    );
+
+    const C = positive(
+
+        $("captureAB").value,
+
+        "komunaj personoj",
+
+        true
+
+    );
+
+    if (C > Math.min(A,B)) {
+
+        throw new Error(
+
+            "La nombro de komunaj personoj " +
+
+            "superas la nombron de la pli malgranda listo."
+
+        );
+
+    }
+
+    const M = (A+1)*(B+1)/(C+1)-1;
+
+    const observed = A+B-C;
+
+    const variance =
+
+        (A+1)*(B+1)*(A-C)*(B-C) /
+
+        ((C+1)*(C+1)*(C+2));
+
+    const se = Math.sqrt(Math.max(0, variance));
+
+    let html = mainResult(
+
+        M,
+
+        "Metodo B: korektita taksilo de Chapman."
+
+    );
+
+    html += table(
+
+        ["Grando", "Valoro"],
+
+        [
+
+            [
+
+                $("captureNameA").value || "Unua listo",
+
+                fmt(A)
+
+            ],
+
+            [
+
+                $("captureNameB").value || "Dua listo",
+
+                fmt(B)
+
+            ],
+
+            ["Komunaj personoj", fmt(C)],
+
+            ["Malsamaj observitaj personoj", fmt(observed)],
+
+            ["Taksitaj neobservitaj personoj", fmt(M-observed)],
+
+            ["Norma eraro", fmt(se, 2)]
+
+        ]
+
+    );
+
+    if (C >= 10 && C < Math.min(A,B)) {
+
+        const lower = Math.max(observed, M-1.96*se);
+
+        const upper = M+1.96*se;
+
+        html += info(
+
+            "Proksimuma 95-procenta intervalo lau " +
+
+            "normala aproksimado: " +
+
+            fmt(lower) + " – " + fmt(upper) + " personoj."
+
+        );
+
+    } else {
+
+        html += warning(
+
+            "La interkovro estas malgranda au unu listo " +
+
+            "estas tute enhavata en la alia. " +
+
+            "Normala aproksimado de konfida intervalo " +
+
+            "ne estas montrata."
+
+        );
+
+    }
+
+    html += warning(
+
+        "La metodo supozas proksimuman sendependecon " +
+
+        "de la du listoj. Se tiu supozo ne validas, " +
+
+        "la eraro povas esti multe pli granda " +
+
+        "ol la montrata statistika eraro."
+
+    );
+
+    return html;
+
+}
+
+/*
+============================================================
+METODO C: SUPOZATAJ ORGANIZIGHAJ GRADOJ
+============================================================
+*/
+
+function calculateC() {
+
+    const k = fixedKappa();
+
+    const central = [];
+
+    const lowRates = [];
+
+    const highRates = [];
+
+    const rows = [];
+
+    let scenarios = false;
+
+    for (const s of activeSources()) {
+
+        const r = num(
+
+            s.central,
+
+            "meza procentvaloro de " + s.name
+
+        );
+
+        if (r === null) continue;
+
+        const X = worldCount(s);
+
+        if (!(X > 0) || !(r > 0)) {
+
+            throw new Error(
+
+                "Necesas pozitiva membrokvanto kaj " +
+
+                "pozitiva procentvaloro por " + s.name
+
+            );
+
+        }
+
+        const low = num(
+
+            s.low,
+
+            "malalta procentvaloro de " + s.name
+
+        ) ?? r;
+
+        const high = num(
+
+            s.high,
+
+            "alta procentvaloro de " + s.name
+
+        ) ?? r;
+
+        if (
+
+            low <= 0 ||
+
+            low > r ||
+
+            high < r ||
+
+            high > 100
+
+        ) {
+
+            throw new Error(
+
+                "Por " + s.name +
+
+                " necesas: 0 < malalta ≤ meza ≤ alta ≤ 100."
+
+            );
+
+        }
+
+        if (low !== r || high !== r) {
+
+            scenarios = true;
+
+        }
+
+        central.push({x: X, a: r/100});
+
+        lowRates.push({x: X, a: low/100});
+
+        highRates.push({x: X, a: high/100});
+
+        rows.push([
+
+            s.name,
+
+            fmt(X),
+
+            fmt(r, 4) + " %",
+
+            fmt(100*X/r),
+
+            fmt(100*X/high),
+
+            fmt(100*X/low)
+
+        ]);
+
+    }
+
+    if (!central.length) {
+
+        throw new Error(
+
+            "Enskribu almenau unu mezan " +
+
+            "procentvaloron."
+
+        );
+
+    }
+
+    const M = simpleNB(central, k, "C", 1).value;
+
+    const lower = simpleNB(highRates, k, "C", 1).value;
+
+    const upper = simpleNB(lowRates, k, "C", 1).value;
+
+    let html = mainResult(
+
+        M,
+
+        "Metodo C: supozataj procentvaloroj de chiuj Esperanto-parolantoj en organizoj."
+
+    );
+
+    if (scenarios) {
+
+        html += info(
+
+            "Intervalo de la elektitaj scenaroj: " +
+
+            fmt(lower) + " – " + fmt(upper) + " personoj."
+
+        );
+
+    }
+
+    html += table(
+
+        [
+
+            "Organizo",
+
+            "Membrokvanto",
+
+            "Meza procentvaloro",
+
+            "Meza takso",
+
+            "Malalta takso",
+
+            "Alta takso"
+
+        ],
+
+        rows
+
+    );
+
+    html += sensitivity(central, "C", 1, k);
+
+    html += warning(
+
+        "La rezulto dependas de la enskribitaj " +
+
+        "prozentvaloroj. Ghi ne estas sendependa " +
+
+        "konfirmo de tiuj supozoj. La scenara intervalo " +
+
+        "ne estas statistika konfida intervalo."
+
+    );
+
+    return html;
+
+}
+
+/*
+============================================================
+STARTIGO DE LA KALKULADO
+============================================================
+*/
+
+async function calculate() {
+
+    getSettings();
+
+    invalidate();
+
+    $("calculate").disabled = true;
+
+    visible("progress", true);
+
+    $("status").textContent =
+
+        "La kalkulado okazas. Bonvolu atendi...";
+
+    /*
+    Mallonga pauzo, por ke la retumilo povu
+    montri la statuson antau la kalkulado.
+    */
+
+    await new Promise(resolve => setTimeout(resolve, 80));
+
+    const start = performance.now();
+
+    try {
+
+        let html;
+
+        switch ($("method").value) {
+
+            case "A1":
+
+                html = calculateA1();
+
+                break;
+
+            case "A2":
+
+                html = calculateA2();
+
+                break;
+
+            case "B":
+
+                html = calculateB();
+
+                break;
+
+            case "C":
+
+                html = calculateC();
+
+                break;
+
+            default:
+
+                throw new Error("Nekonata kalkulmetodo.");
+
+        }
+
+        const seconds = (performance.now()-start)/1000;
+
+        html += '<p class="small">Kalkultempo: ' +
+
+            fmt(seconds, 3) + " sekundoj.</p>";
+
+        $("results").innerHTML = html;
+
+        visible(
+
+            "resultExports",
+
+            Array.isArray(lastLandResults)
+
+        );
+
+        $("status").textContent =
+
+            "La kalkulado estas finita.";
+
+    } catch (error) {
+
+        $("results").innerHTML =
+
+            '<div class="error"><strong>Eraro:</strong> ' +
+
+            esc(error.message) + "</div>";
+
+        lastLandResults = null;
+
+        visible("resultExports", false);
+
+        $("status").textContent =
+
+            "La kalkulado ne sukcesis.";
+
+    } finally {
+
+        $("calculate").disabled = false;
+
+        visible("progress", false);
+
+        visible("resultsSection", true);
+
+        $("resultsSection").scrollIntoView({
+
+            behavior: "smooth",
+
+            block: "start"
+
+        });
+
+    }
+
+}
+
+/*
+============================================================
+VALIDIGO KAJ MIGRADO DE JSON-DATUMOJ
+============================================================
+*/
+
+function validateData(obj) {
+
+    if (
+
+        !obj ||
+
+        ![2,3].includes(obj.version) ||
+
+        !Array.isArray(obj.sources) ||
+
+        !Array.isArray(obj.countries) ||
+
+        !obj.settings ||
+
+        typeof obj.settings !== "object" ||
+
+        Array.isArray(obj.settings) ||
+
+        obj.sources.length < 1 ||
+
+        obj.sources.length > 100 ||
+
+        obj.countries.length < 1 ||
+
+        obj.countries.length > 400
+
+    ) {
+
+        throw new Error(
+
+            "Nevalida dosiero."
+
+        );
+
+    }
+
+    const oldVersion = obj.version === 2;
+
+    const defaults = historicalData().settings;
+
+    const settings = {};
+
+    for (const id of FIELDS) {
+
+        const v = obj.settings[id] ?? defaults[id];
+
+        if (
+
+            typeof v !== "string" &&
+
+            typeof v !== "number"
+
+        ) {
+
+            throw new Error(
+
+                "Nevalida agordo: " + id
+
+            );
+
+        }
+
+        settings[id] = String(v);
+
+    }
+
+    if (
+
+        !["A1","A2","B","C"].includes(settings.method) ||
+
+        !["means","sums"].includes(settings.alphaMode) ||
+
+        !["simple","bisection"].includes(settings.solverMode) ||
+
+        ![
+
+            "original",
+
+            "backup",
+
+            "individual",
+
+            "common",
+
+            "fixed"
+
+        ].includes(settings.kappaMode)
+
+    ) {
+
+        throw new Error(
+
+            "La dosiero enhavas nevalidan kalkulagordon."
+
+        );
+
+    }
+
+    settings.repeatPrior =
+
+        typeof obj.settings.repeatPrior === "boolean"
+
+            ? obj.settings.repeatPrior
+
+            : true;
+
+    /*
+    La antaua versio uzis sumojn kaj dusekcadon.
+
+    Konservu tiun elekton dum importo,
+    por ne silente shanghi antauajn kalkulojn.
+    */
+
+    if (oldVersion) {
+
+        settings.alphaMode = "sums";
+
+        settings.solverMode = "bisection";
+
+    }
+
+    function textValue(v) {
+
+        if (v === undefined || v === null) return "";
+
+        if (
+
+            typeof v !== "string" &&
+
+            typeof v !== "number"
+
+        ) {
+
+            throw new Error(
+
+                "Nevalida kampo en la JSON-dosiero."
+
+            );
+
+        }
+
+        return String(v);
+
+    }
+
+    const ids = new Set();
+
+    const sources = [];
+
+    for (const s of obj.sources) {
+
+        if (
+
+            !s ||
+
+            typeof s.id !== "string" ||
+
+            !/^[a-zA-Z0-9_-]{1,100}$/.test(s.id) ||
+
+            Object.hasOwn(Object.prototype, s.id) ||
+
+            ["prototype","constructor"].includes(s.id) ||
+
+            ids.has(s.id) ||
+
+            typeof s.name !== "string" ||
+
+            typeof s.use !== "boolean"
+
+        ) {
+
+            throw new Error(
+
+                "Nevalida fonto en la dosiero."
+
+            );
+
+        }
+
+        ids.add(s.id);
+
+        sources.push({
+
+            id: s.id,
+
+            name: s.name,
+
+            use: s.use,
+
+            override: textValue(s.override),
+
+            low: textValue(s.low),
+
+            central: textValue(s.central),
+
+            high: textValue(s.high)
+
+        });
+
+    }
+
+    const codes = new Set();
+
+    const countries = [];
+
+    for (const c of obj.countries) {
+
+        if (
+
+            !c ||
+
+            typeof c.code !== "string" ||
+
+            !/^[A-Z0-9]{2,10}$/.test(c.code) ||
+
+            codes.has(c.code) ||
+
+            typeof c.name !== "string" ||
+
+            !c.values ||
+
+            typeof c.values !== "object" ||
+
+            Array.isArray(c.values)
+
+        ) {
+
+            throw new Error(
+
+                "Nevalida lando en la dosiero."
+
+            );
+
+        }
+
+        codes.add(c.code);
+
+        const values = Object.create(null);
+
+        for (const id of ids) {
+
+            if (Object.hasOwn(c.values, id)) {
+
+                values[id] = textValue(c.values[id]);
+
+            }
+
+        }
+
+        countries.push({
+
+            code: c.code,
+
+            name: oldVersion && Object.hasOwn(NAMES, c.code)
+
+                ? NAMES[c.code]
+
+                : c.name,
+
+            pop: textValue(c.pop),
+
+            census: textValue(c.census),
+
+            calibration: c.calibration === true,
+
+            selected: c.selected === true,
+
+            values
+
+        });
+
+    }
+
+    return {
+
+        version: 3,
+
+        settings,
+
+        sources,
+
+        countries
+
+    };
+
+}
+
+/*
+============================================================
+LOKA KONSERVADO
+============================================================
+*/
+
+function saveLocal() {
+
+    try {
+
+        localStorage.setItem(
+
+            STORAGE,
+
+            JSON.stringify(getSettings())
+
+        );
+
+        $("status").textContent =
+
+            "La datumoj estas konservitaj loke.";
+
+    } catch {
+
+        $("status").textContent =
+
+            "Loka konservado ne eblas. Uzu JSON-eksporton.";
+
+    }
+
+}
+
+function loadLocal() {
+
+    try {
+
+        const text = localStorage.getItem(STORAGE) ||
+
+            localStorage.getItem(OLD_STORAGE);
+
+        if (!text) {
+
+            throw new Error(
+
+                "Ne ekzistas konservitaj datumoj."
+
+            );
+
+        }
+
+        const parsed = JSON.parse(text);
+
+        const old = parsed.version === 2;
+
+        data = validateData(parsed);
+
+        renderAll();
+
+        $("status").textContent = old
+
+            ? "Datumoj de versio 2.0 estas importitaj. " +
+
+              "Por la nova R-metodo elektu meznombrojn " +
+
+              "kaj simple_maximize."
+
+            : "La datumoj estas relegitaj.";
+
+    } catch (error) {
+
+        $("status").textContent = error.message;
+
+    }
+
+}
+
+/*
+============================================================
+ELSHUTADO KAJ JSON
+============================================================
+*/
+
+function download(text, filename, type) {
+
+    const blob = new Blob([text], {type});
+
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+
+    a.href = url;
+
+    a.download = filename;
+
+    document.body.appendChild(a);
+
+    a.click();
+
+    a.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+}
+
+function exportJSON() {
+
+    const text = JSON.stringify(
+
+        getSettings(),
+
+        null,
+
+        2
+
+    );
+
+    download(
+
+        text,
+
+        "esperanto_svn_w_3_0.json",
+
+        "application/json;charset=utf-8"
+
+    );
+
+}
+
+async function importFile(event) {
+
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    try {
+
+        if (file.size > 5000000) {
+
+            throw new Error(
+
+                "La dosiero estas tro granda."
+
+            );
+
+        }
+
+        const text = await file.text();
+
+        const parsed = JSON.parse(text);
+
+        const old = parsed.version === 2;
+
+        data = validateData(parsed);
+
+        $("countrySearch").value = "";
+
+        $("countryFilter").value = "all";
+
+        renderAll();
+
+        $("status").textContent = old
+
+            ? "Dosiero de versio 2.0 importita. " +
+
+              "La landnomoj estas ghisdatigitaj. " +
+
+              "La antauaj metodoj de alfa kaj p estas konservitaj."
+
+            : "La datumoj estas sukcese importitaj.";
+
+    } catch (error) {
+
+        $("status").textContent =
+
+            "La importado ne sukcesis: " + error.message;
+
+    } finally {
+
+        event.target.value = "";
+
+    }
+
+}
+
+/*
+============================================================
+CSV-EKSPORTO
+============================================================
+*/
+
+function csvCell(value) {
+
+    if (typeof value === "number") {
+
+        if (!Number.isFinite(value)) return "";
+
+        return String(value);
+
+    }
+
+    let text = String(value ?? "");
+
+    /*
+    Protekto kontrau interpretado, kiel
+    tabelkalkulila formulo.
+    */
+
+    if (/^\s*[=+\-@]/.test(text) || /^[\t\r\n]/.test(text)) {
+
+        text = "'" + text;
+
+    }
+
+    return '"' + text.replaceAll('"', '""') + '"';
+
+}
+
+function downloadCSV(rows, filename, separator = ";") {
+
+    const text = "\ufeff" +
+
+        rows.map(row =>
+
+            row.map(csvCell).join(separator)
+
+        ).join("\r\n");
+
+    download(
+
+        text,
+
+        filename,
+
+        "text/csv;charset=utf-8"
+
+    );
+
+}
+
+function exportCSV() {
+
+    const rows = [
+
+        [
+
+            "Kodo",
+
+            "Lando",
+
+            "Loghantaro_milionoj",
+
+            "Porakordigada_lando",
+
+            "Elektita",
+
+            "Censo",
+
+            ...data.sources.map(s => s.name)
+
+        ]
+
+    ];
+
+    for (const c of data.countries) {
+
+        rows.push([
+
+            c.code,
+
+            c.name,
+
+            c.pop,
+
+            c.calibration ? 1 : 0,
+
+            c.selected ? 1 : 0,
+
+            c.census,
+
+            ...data.sources.map(s =>
+
+                c.values[s.id] ?? ""
+
+            )
+
+        ]);
+
+    }
+
+    downloadCSV(
+
+        rows,
+
+        "esperanto_svn_w_landaj_datumoj.csv"
+
+    );
+
+}
+
+function exportResults() {
+
+    if (!lastLandResults) return;
+
+    const rows = [
+
+        [
+
+            "Rango_denso",
+
+            "Rango_nombro",
+
+            "Kodo",
+
+            "Lando",
+
+            "Loghantaro",
+
+            "Observoj",
+
+            "p",
+
+            "q",
+
+            "Logaritma_vershajno",
+
+            "Esperanto_parolantoj",
+
+            "Denso",
+
+            "Proporcio",
+
+            "Procentvaloro",
+
+            "Censo",
+
+            "Kvadratradiko_denso"
+
+        ]
+
+    ];
+
+    for (const c of lastLandResults) {
+
+        rows.push([
+
+            c.densityRank,
+
+            c.speakerRank,
+
+            c.code,
+
+            c.name,
+
+            c.population,
+
+            c.observations,
+
+            c.p,
+
+            c.q,
+
+            c.likelihood,
+
+            c.speakers,
+
+            c.density,
+
+            c.proportion,
+
+            c.share,
+
+            c.census ?? "",
+
+            c.mapValue
+
+        ]);
+
+    }
+
+    downloadCSV(
+
+        rows,
+
+        "esperanto_svn_w_landaj_rezultoj.csv"
+
+    );
+
+}
+
+/*
+La R-programo eksportas:
+
+sqrt(res2$rel_eos)
+
+sen kolumnotitoloj kaj kun landokodo.
+*/
+
+function exportMap() {
+
+    if (!lastLandResults) return;
+
+    const text = lastLandResults.slice()
+
+        .sort((a,b) => a.p-b.p)
+
+        .map(c => c.code + "," + String(c.mapValue))
+
+        .join("\r\n");
+
+    download(
+
+        text,
+
+        "uploadable.csv",
+
+        "text/csv;charset=utf-8"
+
+    );
+
+}
+
+/*
+============================================================
+ALDONO DE FONTOJ KAJ LANDOJ
+============================================================
+*/
+
+function addSource() {
+
+    if (data.sources.length >= 100) {
+
+        alert("La maksimuma nombro de fontoj estas 100.");
+
+        return;
+
+    }
+
+    let id;
+
+    do {
+
+        id = "extra_" +
+
+            Math.random().toString(36).slice(2,12);
+
+    } while (data.sources.some(s => s.id === id));
+
+    data.sources.push({
+
+        id,
+
+        name: "Nova fonto",
+
+        use: true,
+
+        override: "",
+
+        low: "",
+
+        central: "",
+
+        high: ""
+
+    });
+
+    renderSources();
+
+    renderCalibration();
+
+    renderCountries();
+
+    renderRatios();
+
+    invalidate();
+
+}
+
+function addCountry() {
+
+    const code = $("newCode").value.trim().toUpperCase();
+
+    const name = $("newName").value.trim();
+
+    if (!/^[A-Z0-9]{2,10}$/.test(code) || !name) {
+
+        alert(
+
+            "Enskribu validan landokodon kaj landnomon."
+
+        );
+
+        return;
+
+    }
+
+    if (data.countries.some(c => c.code === code)) {
+
+        alert("Tiu landokodo jam ekzistas.");
+
+        return;
+
+    }
+
+    if (data.countries.length >= 400) {
+
+        alert("La maksimuma nombro de landoj estas 400.");
+
+        return;
+
+    }
+
+    data.countries.push({
+
+        code,
+
+        name,
+
+        pop: "",
+
+        calibration: false,
+
+        selected: false,
+
+        census: "",
+
+        values: {}
+
+    });
+
+    $("newCode").value = "";
+
+    $("newName").value = "";
+
+    $("countrySearch").value = "";
+
+    $("countryFilter").value = "all";
+
+    renderCountries();
+
+    renderCalibration();
+
+    refreshTotals();
+
+    invalidate();
+
+}
+
+function addCalibration() {
+
+    const code = $("extraCalibration").value;
+
+    const c = data.countries.find(
+
+        country => country.code === code
+
+    );
+
+    if (!c) return;
+
+    c.calibration = true;
+
+    c.selected = true;
+
+    renderCalibration();
+
+    renderCountries();
+
+    refreshTotals();
+
+    invalidate();
+
+}
+
+/*
+============================================================
+MALPLENIGO KAJ RESTARIGO
+============================================================
+*/
+
+function clearNumbers() {
+
+    if (!confirm(
+
+        "Chu vi vere volas malplenigi la " +
+
+        "membrokvantojn kaj la censajn nombrojn? " +
+
+        "La landnomoj kaj la loghantaroj restos."
+
+    )) return;
+
+    getSettings();
+
+    for (const c of data.countries) {
+
+        c.values = {};
+
+        c.census = "";
+
+        c.selected = false;
+
+    }
+
+    for (const s of data.sources) {
+
+        s.override = "";
+
+        s.central = "";
+
+        s.low = "";
+
+        s.high = "";
+
+    }
+
+    data.settings.captureA = "";
+
+    data.settings.captureB = "";
+
+    data.settings.captureAB = "";
+
+    data.settings.worldPopulation = "";
+
+    data.settings.year = "";
+
+    renderAll();
+
+    $("status").textContent =
+
+        "La nombroj estas malplenigitaj. " +
+
+        "La loghantaroj restis sen shangho.";
+
+}
+
+function resetHistorical() {
+
+    if (!confirm(
+
+        "Chu vi vere volas restarigi la historiajn " +
+
+        "datumojn de 2016? La nunaj enskriboj perdighos."
+
+    )) return;
+
+    data = historicalData();
+
+    $("countrySearch").value = "";
+
+    $("countryFilter").value = "all";
+
+    renderAll();
+
+    $("status").textContent =
+
+        "La historiaj datumoj kaj la defaultaj " +
+
+        "agordoj lau la R-programoj estas restarigitaj.";
+
+}
+
+/*
+============================================================
+AKTIVIGO DE LA FORMULARO KAJ BUTONOJ
+============================================================
+*/
+
+for (const id of FIELDS) {
+
+    const e = $(id);
+
+    if (e.tagName === "SELECT") {
+
+        e.addEventListener("change", () => {
+
+            updateMethod();
+
+            invalidate();
+
+        });
+
+    } else {
+
+        e.addEventListener("input", invalidate);
+
+    }
+
+}
+
+$("repeatPrior").addEventListener(
+
+    "change",
+
+    invalidate
+
+);
+
+$("countrySearch").addEventListener(
+
+    "input",
+
+    renderCountries
+
+);
+
+$("countryFilter").addEventListener(
+
+    "change",
+
+    renderCountries
+
+);
+
+$("calculate").addEventListener(
+
+    "click",
+
+    calculate
+
+);
+
+$("save").addEventListener(
+
+    "click",
+
+    saveLocal
+
+);
+
+$("load").addEventListener(
+
+    "click",
+
+    loadLocal
+
+);
+
+$("exportJSON").addEventListener(
+
+    "click",
+
+    exportJSON
+
+);
+
+$("importJSON").addEventListener(
+
+    "click",
+
+    () => $("file").click()
+
+);
+
+$("file").addEventListener(
+
+    "change",
+
+    importFile
+
+);
+
+$("exportCSV").addEventListener(
+
+    "click",
+
+    exportCSV
+
+);
+
+$("exportResults").addEventListener(
+
+    "click",
+
+    exportResults
+
+);
+
+$("exportMap").addEventListener(
+
+    "click",
+
+    exportMap
+
+);
+
+$("print").addEventListener(
+
+    "click",
+
+    () => window.print()
+
+);
+
+$("reset").addEventListener(
+
+    "click",
+
+    resetHistorical
+
+);
+
+$("clear").addEventListener(
+
+    "click",
+
+    clearNumbers
+
+);
+
+$("addSource").addEventListener(
+
+    "click",
+
+    addSource
+
+);
+
+$("addCountry").addEventListener(
+
+    "click",
+
+    addCountry
+
+);
+
+$("addCalibration").addEventListener(
+
+    "click",
+
+    addCalibration
+
+);
+
+/*
+============================================================
+STARTO
+============================================================
+*/
+
+renderAll();
+
+</script>
+
+</body>
+</html>
