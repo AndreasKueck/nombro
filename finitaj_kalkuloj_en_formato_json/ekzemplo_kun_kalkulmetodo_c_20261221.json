@@ -99,25 +99,25 @@
     },
     {
       "id": "extra_sjtej5e8ws",
-      "name": "UEA",
+      "name": "UEA 2026",
       "use": true,
       "override": "4552",
       "low": "",
-      "central": "7",
+      "central": "",
       "high": ""
     },
     {
       "id": "extra_fc6zfl3sj5",
-      "name": "Pasporta Servo",
+      "name": "Pasporta Servo 2026",
       "use": true,
       "override": "974",
       "low": "",
-      "central": "7",
+      "central": "",
       "high": ""
     },
     {
       "id": "extra_wrxbemxv9d",
-      "name": "TEJO",
+      "name": "TEJO 2026",
       "use": true,
       "override": "964",
       "low": "",
@@ -126,7 +126,7 @@
     },
     {
       "id": "extra_3vrywhgm5g",
-      "name": "Amikumu",
+      "name": "Amikumu 2026",
       "use": true,
       "override": "16615",
       "low": "",
@@ -135,11 +135,11 @@
     },
     {
       "id": "extra_owcpzehcbn",
-      "name": "Naciaj organizoj",
+      "name": "Naciaj organizoj 2026",
       "use": true,
       "override": "12829",
       "low": "",
-      "central": "17",
+      "central": "",
       "high": ""
     }
   ],
@@ -1951,7 +1951,8 @@
         "edu": "",
         "nat": "",
         "extra_sjtej5e8ws": "14",
-        "extra_fc6zfl3sj5": "2"
+        "extra_fc6zfl3sj5": "2",
+        "extra_owcpzehcbn": "29"
       }
     },
     {
@@ -2209,7 +2210,8 @@
         "edu": "",
         "nat": "",
         "extra_sjtej5e8ws": "38",
-        "extra_fc6zfl3sj5": "127"
+        "extra_fc6zfl3sj5": "127",
+        "extra_owcpzehcbn": "157"
       }
     },
     {
@@ -2803,7 +2805,8 @@
         "edu": "",
         "nat": "",
         "extra_sjtej5e8ws": "72",
-        "extra_fc6zfl3sj5": "58"
+        "extra_fc6zfl3sj5": "58",
+        "extra_owcpzehcbn": "120"
       }
     },
     {
