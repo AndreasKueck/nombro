@@ -803,8 +803,42 @@ aperi en chiu listo.
 </p>
 
 <p>
-La nombroj en chi tiu sekcio estas sendependaj
-de postaj redaktoj de la landotabelo.
+Per la sekva butono vi povas transpreni la aktualajn
+tutmondajn membrokvantojn de la du organizoj
+el la datumaro.
+</p>
+
+<p>
+La nomoj de la organizoj devas kongrui kun la nomoj
+en la tabelo de la organizoj kaj aliaj datumfontoj.
+Majuskloj kaj minuskloj ne estas distingataj.
+</p>
+
+<button type="button" class="secondary"
+        id="updateCapture">
+Transpreni la aktualajn tutmondajn membrokvantojn
+</button>
+
+<div id="captureInfo" class="small"
+     role="status"></div>
+
+<p>
+Se estas enskribita alia tutmonda nombro
+por organizo, tiu nombro havas prioritaton.
+Alie estas uzata la sumo de la konataj
+landaj membrokvantoj.
+</p>
+
+<p>
+La nombro de personoj en ambau organizoj
+ne estas determinebla nur surbaze
+de la du membrokvantoj.
+Necesas enskribi la efektive konatan nombron.
+</p>
+
+<p>
+Post redakto de la landotabelo vi povas denove
+premi la butonon, por ghisdatigi la nombrojn.
 </p>
 
 </div>
@@ -2516,6 +2550,26 @@ function refreshTotals() {
 
         errorMessage ? "—" : fmt(observations);
 
+    /*
+    Ghisdatigo de la defaultaj tutmondaj nombroj
+    por la metodoj A1 kaj C.
+    */
+
+    refreshWorldDefaults();
+
+    /*
+    Ghisdatigo de la defaultaj procentvaloroj
+    post shangho de la censaj nombroj,
+    de la membrokvantoj au de la elekto
+    de la por-akordigadaj landoj.
+    */
+
+    if ($("method").value === "C") {
+
+        renderRatios();
+
+    }
+
 }
 
 /*
@@ -2884,35 +2938,1086 @@ function renderCountries() {
 
 }
 
+/*
+============================================================
+DEFAULTAJ TUTMONDAJ MEMBROKVANTOJ
+POR LA METODOJ A1 KAJ C
+============================================================
+*/
+
+function refreshWorldDefaults() {
+
+    const method = $("method").value;
+
+    const fields = $("sourcesBody").querySelectorAll(
+        "[data-override]"
+    );
+
+    fields.forEach((e, i) => {
+
+        const s = data.sources[i];
+
+        if (!s) return;
+
+        e.placeholder = "—";
+
+        e.title = "";
+
+        if (method !== "A1" && method !== "C") {
+
+            return;
+
+        }
+
+        try {
+
+            const stats = sourceStats(s);
+
+            if (stats.known > 0) {
+
+                e.placeholder = fmt(stats.sum);
+
+                e.title =
+
+                    "Defaulta valoro: sumo de la konataj " +
+
+                    "landaj membrokvantoj de " +
+
+                    s.name + ": " +
+
+                    fmt(stats.sum) + ".";
+
+            }
+
+        } catch {
+
+            e.placeholder = "—";
+
+        }
+
+    });
+
+}
+
+/*
+============================================================
+METODO B
+
+TRANSPRENO DE LA AKTUALAJ TUTMONDAJ MEMBROKVANTOJ
+============================================================
+*/
+
+function updateCaptureDefaults() {
+
+    const message = $("captureInfo");
+
+    message.textContent = "";
+
+    try {
+
+        const nameA = $("captureNameA").value.trim();
+
+        const nameB = $("captureNameB").value.trim();
+
+        if (!nameA || !nameB) {
+
+            throw new Error(
+
+                "Enskribu la nomojn de ambau organizoj."
+
+            );
+
+        }
+
+        function findSource(name) {
+
+            const normalized = name.toLowerCase();
+
+            const matches = data.sources.filter(s =>
+
+                s.name.trim().toLowerCase() === normalized
+
+            );
+
+            if (matches.length === 0) {
+
+                throw new Error(
+
+                    "Ne trovighas fonto kun la nomo " +
+
+                    name + "."
+
+                );
+
+            }
+
+            if (matches.length > 1) {
+
+                throw new Error(
+
+                    "Pluraj fontoj havas la nomon " +
+
+                    name + ". Uzu malsamajn nomojn."
+
+                );
+
+            }
+
+            return matches[0];
+
+        }
+
+        const sourceA = findSource(nameA);
+
+        const sourceB = findSource(nameB);
+
+        if (sourceA.id === sourceB.id) {
+
+            throw new Error(
+
+                "Elektu du malsamajn organizojn."
+
+            );
+
+        }
+
+        const A = worldCount(sourceA);
+
+        const B = worldCount(sourceB);
+
+        if (!(A > 0)) {
+
+            throw new Error(
+
+                "Mankas pozitiva tutmonda membrokvanto por " +
+
+                sourceA.name + "."
+
+            );
+
+        }
+
+        if (!(B > 0)) {
+
+            throw new Error(
+
+                "Mankas pozitiva tutmonda membrokvanto por " +
+
+                sourceB.name + "."
+
+            );
+
+        }
+
+        /*
+        Nur post sukcesa kontrolo de ambau nombroj
+        estas shanghataj la enskriboj.
+        */
+
+        $("captureA").value = String(A);
+
+        $("captureB").value = String(B);
+
+        /*
+        La nombro de komunaj personoj
+        ne estas automate taksata.
+        */
+
+        invalidate();
+
+        message.style.color = "var(--green)";
+
+        message.textContent =
+
+            "La membrokvantoj estas ghisdatigitaj: " +
+
+            sourceA.name + ": " + fmt(A) + "; " +
+
+            sourceB.name + ": " + fmt(B) + ". " +
+
+            "Kontrolu ankau la nombron de personoj " +
+
+            "en ambau organizoj.";
+
+    } catch (error) {
+
+        message.style.color = "var(--red)";
+
+        message.textContent = error.message;
+
+    }
+
+}
+
+$("updateCapture").addEventListener(
+
+    "click",
+
+    updateCaptureDefaults
+
+);
+
+/*
+============================================================
+METODO C
+
+DETERMINO DE LA DEFAULTAJ MEZAJ PROCENTVALOROJ
+
+Por chiu elektita por-akordigada lando:
+
+    p(i,j) = 100 × x(i,j) / m(i)
+
+La defaulta procentvaloro de organizo j estas
+la aritmetika meznombro de la unuopaj p(i,j).
+
+Chiu lando havas la saman pezon.
+
+Mankantaj datumoj ne estas konsiderataj.
+Konataj nulaj membrokvantoj estas konsiderataj.
+============================================================
+*/
+
+function defaultRatio(source) {
+
+    const percentages = [];
+
+    const countries = [];
+
+    let invalid = false;
+
+    for (const c of data.countries) {
+
+        /*
+        Nur elektitaj por-akordigadaj landoj.
+        */
+
+        if (!c.calibration || !c.selected) continue;
+
+        let m;
+
+        let x;
+
+        try {
+
+            m = num(
+
+                c.census,
+
+                "censa nombro de " + c.name,
+
+                true
+
+            );
+
+            x = num(
+
+                c.values[source.id],
+
+                c.name + ", " + source.name,
+
+                true
+
+            );
+
+        } catch {
+
+            invalid = true;
+
+            continue;
+
+        }
+
+        /*
+        Ne eblas dividi per nula censa nombro.
+        */
+
+        if (m === null || m <= 0) continue;
+
+        /*
+        Malplena kampo signifas mankantan informon.
+
+        Konata nulo tamen estas uzata.
+        */
+
+        if (x === null) continue;
+
+        const p = 100*x/m;
+
+        if (!Number.isFinite(p)) continue;
+
+        percentages.push(p);
+
+        countries.push({
+
+            name: c.name,
+
+            census: m,
+
+            members: x,
+
+            percentage: p
+
+        });
+
+    }
+
+    /*
+    Ne uzu nevalidajn enskribojn
+    por determini defaultan valoron.
+    */
+
+    if (invalid) {
+
+        return {
+
+            value: "",
+
+            average: null,
+
+            count: percentages.length,
+
+            countries,
+
+            reason:
+
+                "Kontrolu la enskribitajn censajn " +
+
+                "nombrojn kaj membrokvantojn."
+
+        };
+
+    }
+
+    if (!percentages.length) {
+
+        return {
+
+            value: "",
+
+            average: null,
+
+            count: 0,
+
+            countries,
+
+            reason:
+
+                "Mankas uzeblaj censaj nombroj " +
+
+                "au membrokvantoj."
+
+        };
+
+    }
+
+    const average = mean(percentages);
+
+    /*
+    Nula procentvaloro ne estas uzebla
+    por la kalkulado per metodo C.
+    */
+
+    if (!(average > 0)) {
+
+        return {
+
+            value: "",
+
+            average,
+
+            count: percentages.length,
+
+            countries,
+
+            reason:
+
+                "La kalkulita meza procentvaloro " +
+
+                "estas nula."
+
+        };
+
+    }
+
+    /*
+    Procentvaloro super 100 ne estas
+    uzebla kiel organizigha grado.
+
+    Ekzemple la nombro de registritaj uzantoj
+    de interreta platformo povas superi
+    la nombron de Esperanto-parolantoj.
+    */
+
+    if (average > 100) {
+
+        return {
+
+            value: "",
+
+            average,
+
+            count: percentages.length,
+
+            countries,
+
+            reason:
+
+                "La kalkulita meza procentvaloro " +
+
+                "superas 100 %."
+
+        };
+
+    }
+
+    /*
+    Ordinare la procentvaloro estas rondigata
+    al la plej proksima entjera nombro.
+    */
+
+    let rounded = Math.round(average);
+
+    /*
+    Evitu rondigon de pozitiva procentvaloro
+    al nulo.
+
+    Che tre malgrandaj valoroj estas konservataj
+    du signifaj ciferoj.
+    */
+
+    if (rounded === 0) {
+
+        const decimals = Math.min(
+
+            15,
+
+            Math.max(
+
+                2,
+
+                1 - Math.floor(Math.log10(average))
+
+            )
+
+        );
+
+        rounded = Number(average.toFixed(decimals));
+
+        if (rounded === 0) {
+
+            return {
+
+                value: "",
+
+                average,
+
+                count: percentages.length,
+
+                countries,
+
+                reason:
+
+                    "La kalkulita procentvaloro " +
+
+                    "estas tro malgranda."
+
+            };
+
+        }
+
+        return {
+
+            value: rounded.toFixed(decimals)
+
+                .replace(/0+$/, "")
+
+                .replace(/\.$/, "")
+
+                .replace(".", ","),
+
+            average,
+
+            count: percentages.length,
+
+            countries,
+
+            reason: ""
+
+        };
+
+    }
+
+    return {
+
+        value: String(rounded),
+
+        average,
+
+        count: percentages.length,
+
+        countries,
+
+        reason: ""
+
+    };
+
+}
+
+/*
+============================================================
+METODO C
+
+EFEKTIVE UZATA MEZA PROCENTVALORO
+
+Mane enskribita valoro havas prioritaton.
+Alie estas uzata la automata defaulta valoro.
+============================================================
+*/
+
+function effectiveRatio(source) {
+
+    const manual = String(source.central ?? "").trim();
+
+    if (manual !== "") {
+
+        return manual;
+
+    }
+
+    return defaultRatio(source).value;
+
+}
+
+/*
+============================================================
+METODO C
+
+KREADO DE LA TABELO DE PROCENTVALOROJ
+============================================================
+*/
+
 function renderRatios() {
 
     const body = $("ratioBody");
 
     body.replaceChildren();
 
+    /*
+    Klarigo de la automataj defaultaj valoroj.
+    */
+
+    let explanation = $("ratioDefaultsInfo");
+
+    if (!explanation) {
+
+        explanation = document.createElement("div");
+
+        explanation.id = "ratioDefaultsInfo";
+
+        explanation.className = "info";
+
+        const box = body.closest(".tablebox");
+
+        box.before(explanation);
+
+    }
+
+    explanation.innerHTML = `
+
+        <strong>
+        Automata determino de la mezaj procentvaloroj
+        </strong>
+
+        <p>
+        Por chiu organizo la kalkulilo determinas
+        defaultan mezan procentvaloron surbaze
+        de la elektitaj por-akordigadaj landoj.
+        </p>
+
+        <p>
+        Por chiu el tiuj landoj la membrokvanto
+        estas dividata per la censa nombro
+        de Esperanto-parolantoj kaj multiplikata
+        per 100.
+        </p>
+
+        <p>
+        Poste estas kalkulata la aritmetika
+        meznombro de la unuopaj procentvaloroj.
+        Chiu lando havas la saman pezon.
+        </p>
+
+        <p>
+        La rezulto estas ordinare rondigata
+        al entjera procentvaloro.
+        </p>
+
+        <p>
+        Mankantaj datumoj ne estas konsiderataj.
+        Konataj nulaj membrokvantoj estas konsiderataj.
+        </p>
+
+        <p>
+        La verde montrataj procentvaloroj
+        estas automate determinitaj.
+        Vi povas anstatauigi ilin per propraj valoroj.
+        </p>
+
+        <p>
+        Se vi forigas mane enskribitan mezan
+        procentvaloron, la kalkulilo denove uzas
+        la defaultan valoron, se tia valoro
+        estas determinebla.
+        </p>
+
+        <p>
+        Se la kalkulita meza procentvaloro
+        estas nula au superas 100 %,
+        neniu defaulta valoro estas proponata.
+        </p>
+
+        <p>
+        Se mankas la malalta au la alta
+        procentvaloro, la kalkulilo uzas
+        anstatau ghi la mezan procentvaloron.
+        </p>
+
+    `;
+
+    const overview = [];
+
     for (const s of activeSources()) {
 
         const row = document.createElement("tr");
 
+        const automatic = defaultRatio(s);
+
         cell(row, s.name);
 
-        for (const key of ["low", "central", "high"]) {
+        /*
+        Malalta procentvaloro.
+        */
 
-            cell(row, input(
+        cell(row, input(
 
-                s[key],
+            s.low,
 
-                v => s[key] = v
+            v => s.low = v
 
-            ));
+        ));
+
+        /*
+        Meza procentvaloro.
+        */
+
+        const manual = String(s.central ?? "").trim();
+
+        const central = input(
+
+            manual !== "" ? s.central : automatic.value,
+
+            v => {
+
+                s.central = v;
+
+                central.style.color = "var(--text)";
+
+                central.style.background = "white";
+
+                central.style.fontWeight = "normal";
+
+                if (v.trim() === "") {
+
+                    central.placeholder =
+
+                        automatic.value || "—";
+
+                }
+
+                updateRatioOverview();
+
+            }
+
+        );
+
+        central.setAttribute(
+
+            "aria-label",
+
+            "Meza procentvaloro de " + s.name
+
+        );
+
+        /*
+        Kolora distingo inter automata
+        kaj mane enskribita valoro.
+        */
+
+        function showAutomatic() {
+
+            if (
+
+                String(s.central ?? "").trim() === "" &&
+
+                automatic.value !== ""
+
+            ) {
+
+                central.value = automatic.value;
+
+                central.style.color = "var(--green)";
+
+                central.style.background = "var(--light)";
+
+                central.style.fontWeight = "bold";
+
+            } else {
+
+                central.style.color = "var(--text)";
+
+                central.style.background = "white";
+
+                central.style.fontWeight = "normal";
+
+            }
 
         }
 
+        showAutomatic();
+
+        /*
+        Faciligo de la anstatauo
+        de automata procentvaloro.
+        */
+
+        central.addEventListener("focus", () => {
+
+            if (
+
+                String(s.central ?? "").trim() === "" &&
+
+                automatic.value !== ""
+
+            ) {
+
+                central.select();
+
+            }
+
+        });
+
+        /*
+        Post forigo de mane enskribita valoro
+        restarigu la automatan valoron.
+        */
+
+        central.addEventListener("blur", () => {
+
+            if (String(s.central ?? "").trim() === "") {
+
+                s.central = "";
+
+                central.value = automatic.value;
+
+                showAutomatic();
+
+                updateRatioOverview();
+
+            }
+
+        });
+
+        /*
+        Pliaj informoj videblaj,
+        kiam la musmontrilo estas super la kampo.
+        */
+
+        if (automatic.value !== "") {
+
+            central.title =
+
+                "Defaulta valoro: " +
+
+                automatic.value + " %. " +
+
+                "Nerondigita meznombro: " +
+
+                fmt(automatic.average, 4) + " %. " +
+
+                "Nombro de uzitaj landoj: " +
+
+                automatic.count + ".";
+
+        } else {
+
+            central.title = automatic.reason;
+
+        }
+
+        cell(row, central);
+
+        /*
+        Alta procentvaloro.
+        */
+
+        cell(row, input(
+
+            s.high,
+
+            v => s.high = v
+
+        ));
+
         body.appendChild(row);
+
+        overview.push({
+
+            source: s,
+
+            automatic
+
+        });
 
     }
 
+    /*
+    Klariga tabelo kun la nerondigitaj
+    meznombroj kaj la proponataj valoroj.
+    */
+
+    let overviewBox = $("ratioOverview");
+
+    if (!overviewBox) {
+
+        overviewBox = document.createElement("div");
+
+        overviewBox.id = "ratioOverview";
+
+        const box = body.closest(".tablebox");
+
+        box.after(overviewBox);
+
+    }
+
+    function updateRatioOverview() {
+
+        const rows = overview.map(item => {
+
+            const s = item.source;
+
+            const a = item.automatic;
+
+            const manual =
+
+                String(s.central ?? "").trim() !== "";
+
+            return [
+
+                s.name,
+
+                fmt(a.count),
+
+                a.average === null
+
+                    ? "—"
+
+                    : fmt(a.average, 4) + " %",
+
+                a.value === ""
+
+                    ? "—"
+
+                    : a.value + " %",
+
+                manual
+
+                    ? "Mane enskribita"
+
+                    : a.value !== ""
+
+                        ? "Automate determinita"
+
+                        : a.reason
+
+            ];
+
+        });
+
+        let html =
+
+            "<h3>Determino de la defaultaj " +
+
+            "mezaj procentvaloroj</h3>";
+
+        html += table(
+
+            [
+
+                "Organizo",
+
+                "Uzitaj landoj",
+
+                "Nerondigita meznombro",
+
+                "Defaulta procentvaloro",
+
+                "Stato"
+
+            ],
+
+            rows
+
+        );
+
+        /*
+        Detala kontrolo de la unuopaj
+        landaj procentvaloroj.
+        */
+
+        const countryRows = [];
+
+        for (const item of overview) {
+
+            for (const c of item.automatic.countries) {
+
+                countryRows.push([
+
+                    item.source.name,
+
+                    c.name,
+
+                    fmt(c.census),
+
+                    fmt(c.members),
+
+                    fmt(c.percentage, 4) + " %"
+
+                ]);
+
+            }
+
+        }
+
+        if (countryRows.length) {
+
+            html += details(
+
+                "Montri la unuopajn landajn procentvalorojn",
+
+                table(
+
+                    [
+
+                        "Organizo",
+
+                        "Lando",
+
+                        "Censa nombro",
+
+                        "Membrokvanto",
+
+                        "Procentvaloro"
+
+                    ],
+
+                    countryRows,
+
+                    true
+
+                )
+
+            );
+
+        }
+
+        /*
+        Averto pri fontoj kun neuzeblaj
+        procentvaloroj.
+        */
+
+        if (overview.some(item =>
+
+            item.automatic.average !== null &&
+
+            item.automatic.average > 100
+
+        )) {
+
+            html += warning(
+
+                "Por almenau unu fonto la kalkulita " +
+
+                "meza procentvaloro superas 100 %. " +
+
+                "Ekzemple la nombro de registritaj " +
+
+                "uzantoj de interreta platformo povas " +
+
+                "superi la nombron de homoj, kiuj " +
+
+                "kapablas paroli Esperanton. " +
+
+                "Kontrolu la taugecon de tiu fonto " +
+
+                "por la metodo C."
+
+            );
+
+        }
+
+        if (overview.some(item =>
+
+            item.automatic.count > 0 &&
+
+            item.automatic.count < 4 &&
+
+            item.automatic.value !== ""
+
+        )) {
+
+            html += warning(
+
+                "Por almenau unu organizo la defaulta " +
+
+                "procentvaloro bazighas sur malpli ol " +
+
+                "kvar landoj. La rezulto povas esti " +
+
+                "tre sentema al la elekto de la landoj."
+
+            );
+
+        }
+
+        html += info(
+
+            "Por organizo sen meza procentvaloro " +
+
+            "la kalkulilo ne faras takson. " +
+
+            "Se vi ne volas konsideri organizon " +
+
+            "kun automata defaulta valoro, " +
+
+            "malaktivigu ghin en la tabelo de " +
+
+            "la organizoj kaj aliaj datumfontoj."
+
+        );
+
+        overviewBox.innerHTML = html;
+
+    }
+
+    updateRatioOverview();
+
 }
+
+/*
+============================================================
+ELEKTO DE LA KALKULMETODO
+============================================================
+*/
 
 function updateMethod() {
 
@@ -2920,7 +4025,19 @@ function updateMethod() {
 
     const km = $("kappaMode").value;
 
-    const censuses = method === "A1" || method === "A2";
+    /*
+    Ankau por metodo C estas montrataj
+    la censaj datumoj, por ebligi la automatan
+    determinon de la procentvaloroj.
+    */
+
+    const censuses =
+
+        method === "A1" ||
+
+        method === "A2" ||
+
+        method === "C";
 
     visible("sourcesSection", method !== "B");
 
@@ -2956,6 +4073,26 @@ function updateMethod() {
 
         .forEach(e => e.disabled = method === "A2");
 
+    /*
+    Ghisdatigo de la numerado de la sekcioj.
+    */
+
+    $("ratioSection").querySelector("h2").textContent =
+
+        "6. Supozataj procentvaloroj de chiuj " +
+
+        "Esperanto-parolantoj en organizoj";
+
+    $("kappaSection").querySelector("h2").textContent =
+
+        (method === "C" ? "7. " : "6. ") +
+
+        "Agordoj de la statistika modelo";
+
+    /*
+    Klarigo de la unuopaj metodoj.
+    */
+
     const descriptions = {
 
         A1:
@@ -2964,7 +4101,15 @@ function updateMethod() {
 
             "Estas bezonataj la tutmondaj membrokvantoj " +
 
-            "kaj la datumoj de la por-akordigadaj landoj.",
+            "kaj la datumoj de la por-akordigadaj landoj. " +
+
+            "Kiel defaultaj tutmondaj membrokvantoj " +
+
+            "estas uzataj la sumoj de la konataj " +
+
+            "landaj membrokvantoj. Vi povas enskribi " +
+
+            "aliajn tutmondajn nombrojn.",
 
         A2:
 
@@ -2980,9 +4125,13 @@ function updateMethod() {
 
             "Censaj datumoj ne estas bezonataj. " +
 
-            "Necesas koni la nombron de personoj " +
+            "La tutmondaj membrokvantoj de la du " +
 
-            "aperantaj en ambau membrolistoj.",
+            "organizoj estas transpreneblaj el la " +
+
+            "aktuala datumaro. Necesas koni la nombron " +
+
+            "de personoj aperantaj en ambau membrolistoj.",
 
         C:
 
@@ -2990,11 +4139,44 @@ function updateMethod() {
 
             "procentvaloroj de la Esperanto-parolantoj " +
 
-            "apartenantaj al la unuopaj organizoj."
+            "apartenantaj al la unuopaj organizoj. " +
+
+            "Se ekzistas censaj datumoj kaj respondaj " +
+
+            "landaj membrokvantoj, la kalkulilo " +
+
+            "automate proponas mezajn procentvalorojn. " +
+
+            "Vi povas anstatauigi la proponatajn " +
+
+            "valorojn per propraj procentvaloroj. " +
+
+            "Ankau sen censaj datumoj la metodo " +
+
+            "estas uzebla."
 
     };
 
     $("methodInfo").textContent = descriptions[method];
+
+    /*
+    Ghisdatigo de la defaultaj valoroj
+    post shangho de la metodo.
+    */
+
+    refreshWorldDefaults();
+
+    if (method === "C") {
+
+        renderRatios();
+
+    }
+
+    if (method !== "B") {
+
+        $("captureInfo").textContent = "";
+
+    }
 
 }
 
@@ -6778,13 +7960,27 @@ function calculateC() {
 
     for (const s of activeSources()) {
 
+        /*
+        Mane enskribita procentvaloro havas
+        prioritaton.
+
+        Se mankas mane enskribita valoro,
+        estas uzata la automata defaulta valoro
+        lau la elektitaj por-akordigadaj landoj.
+        */
+
         const r = num(
 
-            s.central,
+            effectiveRatio(s),
 
             "meza procentvaloro de " + s.name
 
         );
+
+        /*
+        Fonto sen determinebla au mane enskribita
+        meza procentvaloro ne estas konsiderata.
+        */
 
         if (r === null) continue;
 
