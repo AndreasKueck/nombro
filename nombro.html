@@ -897,42 +897,28 @@ ankau la rezulto estas hipoteza.
 
 <h3>6.1. Determino de la parametroj alfa</h3>
 
-<div class="field">
-
-<label for="alphaMode">Kiel kalkuli alfa?</label>
-
-<select id="alphaMode">
-
-<option value="means" selected>
-Lau la meznombroj – originala R-programo
-</option>
-
-<option value="sums">
-Lau la sumoj
-</option>
-
-</select>
-
-</div>
-
 <div class="info">
 
 <p>
-La originala R-programo unue kalkulas por chiu
-organizo la aritmetikan meznombron de la konataj
-landaj membrokvantoj kaj poste normaligas
-la meznombrojn tiel, ke ilia sumo egalu al 1.
+Lau la originala R-programo de Svend Vendelbo Nielsen
+la kalkulilo unue kalkulas por chiu organizo
+au alia datumfonto la aritmetikan meznombron
+de la konataj landaj membrokvantoj.
 </p>
 
 <p>
-Se chiuj fontoj havas same multajn konatajn
-landajn datumojn, la du manieroj donas
-la samajn valorojn de alfa.
+Poste la kalkulilo dividas chiun el tiuj meznombroj
+per la sumo de chiuj meznombroj.
+La tiel ricevitaj valoroj estas la parametroj alfa.
 </p>
 
 <p>
-Se la nombroj de konataj landoj diferencas,
-la rezultoj povas esti malsamaj.
+La sumo de chiuj parametroj alfa egalas al 1.
+</p>
+
+<p>
+Mankantaj datumoj ne estas konsiderataj.
+Konataj nulaj membrokvantoj estas konsiderataj.
 </p>
 
 </div>
@@ -1251,17 +1237,52 @@ La kalkulilo maksimumigas la vershajnon rilate al M.
 Rekonstruo de la modelo de Svend Vendelbo Nielsen.
 </p>
 
-<h3>Alfa lau la originala R-programo</h3>
+<h3>Determino de la parametroj alfa</h3>
 
-<div class="formula">n(j) = nombro de konataj landaj valoroj
+<p>
+La parametroj alfa estas kalkulataj lau
+la originala R-programo de Svend Vendelbo Nielsen.
+</p>
 
-a(j) = sumo de konataj x(i,j) / n(j)
+<p>
+Por chiu organizo au alia datumfonto j
+oni unue determinas la nombron n(j)
+de la landoj kun konata membrokvanto.
+</p>
 
-α(j) = a(j) / sumo_j a(j)</div>
+<div class="formula">n(j) = nombro de konataj landaj valoroj de fonto j</div>
 
-<h3>Alternativa alfa lau la matematika artikolo</h3>
+<p>
+Poste oni kalkulas la aritmetikan meznombron
+a(j) de la konataj landaj membrokvantoj.
+</p>
 
-<div class="formula">α(j) = sumo_i x(i,j) / sumo_i,j x(i,j)</div>
+<div class="formula">a(j) = sumo de konataj x(i,j) / n(j)</div>
+
+<p>
+x(i,j) estas la membrokvanto de organizo j
+en lando i.
+</p>
+
+<p>
+Por ricevi la parametron alfa de la koncerna
+organizo oni dividas ghian aritmetikan meznombron
+per la sumo de la aritmetikaj meznombroj
+de chiuj konsiderataj organizoj kaj aliaj fontoj.
+</p>
+
+<div class="formula">α(j) = a(j) / sumo_j a(j)</div>
+
+<p>
+La sumo de chiuj parametroj alfa egalas al 1.
+</p>
+
+<div class="formula">sumo_j α(j) = 1</div>
+
+<p>
+Mankantaj datumoj ne estas konsiderataj.
+Konataj nulaj membrokvantoj estas konsiderataj.
+</p>
 
 <h3>La statistika modelo</h3>
 
@@ -1918,7 +1939,6 @@ const FIELDS = [
     "year",
     "worldPopulation",
     "method",
-    "alphaMode",
     "kappaMode",
     "solverMode",
     "kappa",
@@ -2040,8 +2060,6 @@ function historicalData() {
             worldPopulation: "",
 
             method: "A2",
-
-            alphaMode: "means",
 
             kappaMode: "original",
 
@@ -4477,8 +4495,6 @@ function prepareOriginal() {
 
     const mode = $("kappaMode").value;
 
-    const alphaMode = $("alphaMode").value;
-
     const solverMode = $("solverMode").value;
 
     const sources = activeSources().map(s => {
@@ -4554,23 +4570,27 @@ function prepareOriginal() {
     );
 
     /*
-    Originala R-programo:
+    Determino de la parametroj alfa lau
+    la originala R-programo de Svend Vendelbo Nielsen:
 
     a_js = apply(tr[,3:ncol(tr)],2,mean,na.rm=T)
     a_js = a_js/sum(a_js)
 
-    Alternativa artikola difino:
+    Por chiu fonto estas kalkulata la aritmetika
+    meznombro de la konataj landaj membrokvantoj.
 
-    alpha_j = sum_i x_ij / sum_ij x_ij
+    Mankantaj datumoj ne estas konsiderataj.
+    Konataj nulaj membrokvantoj estas konsiderataj.
+
+    Poste chiu meznombro estas dividata per
+    la sumo de chiuj meznombroj.
+
+    La sumo de la parametroj alfa egalas al 1.
     */
 
     const denominator = sum(
 
-        sources.map(s =>
-
-            alphaMode === "means" ? s.mean : s.total
-
-        )
+        sources.map(s => s.mean)
 
     );
 
@@ -4582,11 +4602,7 @@ function prepareOriginal() {
 
     for (const s of sources) {
 
-        s.alpha = (
-
-            alphaMode === "means" ? s.mean : s.total
-
-        ) / denominator;
+        s.alpha = s.mean / denominator;
 
     }
 
@@ -4805,8 +4821,6 @@ function prepareOriginal() {
         missingCountries,
 
         observations,
-
-        alphaMode,
 
         solverMode,
 
@@ -6007,11 +6021,9 @@ function calculateA2() {
 
                 "Alfa",
 
-                model.alphaMode === "means"
+                "Normaligitaj aritmetikaj meznombroj " +
 
-                    ? "Normaligitaj meznombroj lau la R-programo"
-
-                    : "Normaligitaj sumoj lau la artikolo"
+                "lau la originala R-programo"
 
             ],
 
@@ -6436,54 +6448,6 @@ function calculateA2() {
         "fonto. Kappa determinas la permesatan disperson " +
 
         "chirkau la atendata membrokvanto."
-
-    );
-
-    /*
-    Komparo de la du manieroj kalkuli alfa.
-    */
-
-    const meanDenominator = sum(
-
-        model.sources.map(s => s.mean)
-
-    );
-
-    html += "<h3>Komparo de la du difinoj de alfa</h3>";
-
-    html += table(
-
-        [
-
-            "Fonto",
-
-            "Alfa lau R-programo",
-
-            "Alfa lau artikolo",
-
-            "Diferenco"
-
-        ],
-
-        model.sources.map(s => {
-
-            const byMean = s.mean/meanDenominator;
-
-            const bySum = s.total/model.grandTotal;
-
-            return [
-
-                s.name,
-
-                fmt(byMean, 10),
-
-                fmt(bySum, 10),
-
-                fmt(byMean-bySum, 10)
-
-            ];
-
-        })
 
     );
 
@@ -8341,8 +8305,6 @@ function validateData(obj) {
 
         !["A1","A2","B","C"].includes(settings.method) ||
 
-        !["means","sums"].includes(settings.alphaMode) ||
-
         !["simple","bisection"].includes(settings.solverMode) ||
 
         ![
@@ -8378,15 +8340,13 @@ function validateData(obj) {
             : true;
 
     /*
-    La antaua versio uzis sumojn kaj dusekcadon.
+    La antaua versio uzis dusekcan serchadon
+    por determini la landajn parametrojn p.
 
-    Konservu tiun elekton dum importo,
-    por ne silente shanghi antauajn kalkulojn.
+    Konservu tiun elekton dum importo.
     */
 
     if (oldVersion) {
-
-        settings.alphaMode = "sums";
 
         settings.solverMode = "bisection";
 
@@ -8620,9 +8580,13 @@ function loadLocal() {
 
             ? "Datumoj de versio 2.0 estas importitaj. " +
 
-              "Por la nova R-metodo elektu meznombrojn " +
+              "La parametroj alfa estas kalkulataj lau " +
 
-              "kaj simple_maximize."
+              "la originala R-programo. " +
+
+              "Por metodo A2 la rezultoj povas " +
+
+              "diferenci de la antauaj rezultoj."
 
             : "La datumoj estas relegitaj.";
 
@@ -8724,7 +8688,17 @@ async function importFile(event) {
 
               "La landnomoj estas ghisdatigitaj. " +
 
-              "La antauaj metodoj de alfa kaj p estas konservitaj."
+              "La antaua metodo por determini la " +
+
+              "parametrojn p estas konservita. " +
+
+              "La parametroj alfa estas kalkulataj lau " +
+
+              "la originala R-programo. " +
+
+              "Por metodo A2 la rezultoj povas " +
+
+              "diferenci de la antauaj rezultoj."
 
             : "La datumoj estas sukcese importitaj.";
 
