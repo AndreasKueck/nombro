@@ -524,12 +524,12 @@ Konataj observoj
 A1 – Simpligita tutmonda modelo kun censaj datumoj
 </option>
 
-<option value="A2" selected>
-A2 – Rekonstruo de la SVN-modelo lau la R-programoj
+<option value="A2">
+A2 – Rekonstruo de la originala SVN-modelo lau la R-programoj
 </option>
 
-<option value="A3">
-A3 ‒ Rekonstruo de la SVN-modelo lau la R-programoj (tamen kun aliaj datumoj)
+<option value="A3" selected>
+A3 – Adaptita versio de la SVN-modelo kun aliaj datumoj
 </option>
 
 <option value="B">
@@ -992,7 +992,12 @@ kiel en la originala R-programo.
 <div class="info">
 
 <p>
-En la originala modelo kvar fontoj havas
+<strong>Defaultaj agordoj de la metodo A2</strong>
+</p>
+
+<p>
+Lau la originala modelo de Svend Vendelbo Nielsen
+kvar el la ses originalaj datumfontoj havas
 komunan valoron de kappa:
 </p>
 
@@ -1005,7 +1010,12 @@ komunan valoron de kappa:
 
 <p>
 lernu.net kaj la naciaj organizoj havas
-siajn proprajn valorojn.
+siajn proprajn valorojn de kappa.
+</p>
+
+<p>
+Por la ses originalaj datumfontoj estas do
+taksataj entute tri malsamaj parametroj kappa.
 </p>
 
 <p>
@@ -1013,8 +1023,64 @@ Por chiu aldonita fonto la grupigita modelo
 uzas apartan kappa-parametron.
 </p>
 
-</div>
+<hr>
 
+<p>
+<strong>Defaultaj agordoj de la metodo A3</strong>
+</p>
+
+<p>
+Por chiu elektita datumfonto la kalkulilo
+taksas apartan parametron kappa.
+</p>
+
+<p>
+Por la kvar defaulte elektitaj datumfontoj
+estas do taksataj kvar parametroj kappa:
+</p>
+
+<ul>
+<li>UEA</li>
+<li>Landa organizo</li>
+<li>Landa junulara organizo</li>
+<li>Pasporta Servo</li>
+</ul>
+
+<p>
+Tiu maniero de kalkulado ne postulas,
+ke la membrokvantoj de UEA kaj de Pasporta Servo
+havu la saman dispersan parametron.
+</p>
+
+<p>
+La parametroj kappa estas automate taksataj
+surbaze de la konataj landaj membrokvantoj
+de la elektitaj datumfontoj.
+</p>
+
+<hr>
+
+<p>
+<strong>Komuna trajto de la metodoj A2 kaj A3</strong>
+</p>
+
+<p>
+Che ambau metodoj la uzanto povas shanghi
+la manieron determini la parametrojn kappa
+kaj esplori la influon de tiu elekto
+sur la taksata tutmonda nombro
+de Esperanto-parolantoj.
+</p>
+
+<p>
+La rezultoj de la popolaj censoj ne estas uzataj
+por determini la parametrojn kappa.
+Ili estas uzataj nur dum la posta akordigado
+de la modelaj nombroj.
+</p>
+
+</div>
+      
 <div class="tablebox">
 
 <table>
@@ -1348,8 +1414,80 @@ kaj tiel ricevas la tutmondan takson.
 </p>
 
 <p>
-La metodoj A2 kaj A3 uzas la saman kalkulmetodon.
-Ili diferencas nur per la antaupreparitaj datumoj.
+La metodoj A2 kaj A3 bazighas sur la sama
+statistika modelo de Svend Vendelbo Nielsen.
+Ili tamen diferencas per la antaupreparitaj datumoj
+kaj per la defaulta maniero determini
+la parametrojn kappa.
+</p>
+
+<p>
+<strong>Metodo A2 – Rekonstruo de la originala
+SVN-modelo</strong>
+</p>
+
+<p>
+La celo de la metodo A2 estas rekonstrui
+la originalan kalkuladon de Nielsen
+lau liaj R-programoj kaj la historiaj datumoj
+de 2016.
+</p>
+
+<p>
+Lau la defaultaj agordoj kvar el la ses
+originalaj datumfontoj havas komunan parametron
+kappa, dum la du ceteraj datumfontoj havas
+siajn proprajn parametrojn kappa.
+</p>
+
+<p>
+<strong>Metodo A3 – Adaptita versio de la
+SVN-modelo</strong>
+</p>
+
+<p>
+La metodo A3 ebligas taksi la nombron
+de Esperanto-parolantoj surbaze de aliaj datumoj
+kaj aliaj datumfontoj.
+</p>
+
+<p>
+Lau la defaultaj agordoj de la metodo A3
+la kalkulilo taksas apartan parametron kappa
+por chiu elektita datumfonto.
+</p>
+
+<p>
+Tiel estas konsiderata la eblo,
+ke la membrokvantoj de la unuopaj organizoj
+malsamgrade deklinighas de la atendataj
+membrokvantoj.
+</p>
+
+<p>
+Ne estas do necese antaupremisi,
+ke du au pluraj organizoj havas
+la saman dispersan parametron.
+</p>
+
+<p>
+<strong>Komunaj trajtoj de la metodoj A2 kaj A3</strong>
+</p>
+
+<p>
+La manieroj determini la parametrojn alfa
+kaj la landajn parametrojn p estas samaj
+che ambau metodoj.
+Ankau la maniero akordigi la modelajn nombrojn
+kun la rezultoj de la popolaj censoj estas sama.
+</p>
+
+<p>
+Che ambau metodoj la uzanto povas shanghi
+la manieron determini la parametrojn kappa.
+Se oni uzas precize la samajn datumojn
+kaj la samajn kalkulagordojn,
+la metodoj A2 kaj A3 donas la saman rezulton.
 </p>
 
 </div>
@@ -1453,12 +1591,70 @@ L = sumo_i L(i)
 G(κ) = ln(4 × κ) − 2 × κ</div>
 
 <p>
-Kun la originala grupigo de la ses fontoj
+<strong>Metodo A2</strong>
+</p>
+
+<p>
+Kun la originala grupigo de la ses datumfontoj
+kaj la defaultaj kalkulagordoj de la metodo A2
 la maksimumigata esprimo estas:
 </p>
 
 <div class="formula">L + 4 × G(κ₁) + G(κ₂) + G(κ₆)</div>
 
+<p>
+La faktoro 4 devenas de tio,
+ke kvar datumfontoj havas komunan parametron
+kappa kaj ke la gamma-prioro estas konsiderata
+unufoje por chiu datumfonto.
+</p>
+
+<p>
+<strong>Metodo A3</strong>
+</p>
+
+<p>
+Kun la kvar defaulte elektitaj datumfontoj
+kaj la defaultaj kalkulagordoj de la metodo A3
+la maksimumigata esprimo estas:
+</p>
+
+<div class="formula">L + G(κ₁) + G(κ₂) + G(κ₃) + G(κ₄)</div>
+
+<p>
+La unuopaj parametroj kappa apartenas
+al la jenaj datumfontoj:
+</p>
+
+<ul>
+<li>κ₁ – UEA</li>
+<li>κ₂ – Landa organizo</li>
+<li>κ₃ – Landa junulara organizo</li>
+<li>κ₄ – Pasporta Servo</li>
+</ul>
+
+<p>
+Pli ghenerale, se oni elektas n datumfontojn
+kaj taksas apartan parametron kappa
+por chiu el ili kun gamma-prioro,
+la maksimumigata esprimo estas:
+</p>
+
+<div class="formula">L + sumo_j G(κ(j))</div>
+
+<p>
+La kalkulilo serchas per la nombra
+optimumiga procedo de Nelder-Mead
+tiujn pozitivajn valorojn de kappa,
+por kiuj la koncerna esprimo atingas
+kiel eble plej grandan valoron.
+</p>
+
+<p>
+Por chiu provata kombino de valoroj de kappa
+la kalkulilo denove determinas la optimumajn
+landajn parametrojn p.
+</p>
 <p>
 Por fiksitaj valoroj de kappa la optimuma
 interna valoro de q(i) plenumas:
@@ -4517,16 +4713,51 @@ function updateMethod() {
 
         A2:
 
+            "La celo estas rekonstrui la originalan " +
+
+            "kalkuladon de Svend Vendelbo Nielsen " +
+
+            "lau liaj R-programoj kaj la historiaj " +
+
+            "datumoj de 2016. La kalkulilo taksas " +
+
+            "la relativajn densojn en la unuopaj " +
+
+            "landoj kaj poste skalas ilin per censaj " +
+
+            "datumoj. Lau la defaultaj agordoj " +
+
+            "kvar el la ses originalaj datumfontoj " +
+
+            "havas komunan parametron kappa.",
+
+        A3:
+
+            "La metodo A3 estas adaptita versio de la " +
+
+            "statistika modelo de Svend Vendelbo Nielsen. " +
+
             "La kalkulilo taksas la relativajn densojn " +
 
             "en la unuopaj landoj kaj poste skalas ilin " +
 
-            "per censaj datumoj. La defaultaj agordoj " +
+            "per censaj datumoj. Male al la metodo A2 " +
 
-            "sekvas la du originalajn R-programojn.",
+            "la metodo A3 uzas aliajn antaupreparitajn " +
+
+            "datumojn kaj lau la defaultaj agordoj " +
+
+            "taksas apartan parametron kappa por chiu " +
+
+            "datumfonto. Tiel estas konsiderata la eblo, " +
+
+            "ke la membrokvantoj de la unuopaj organizoj " +
+
+            "malsamgrade deklinighas de la atendataj " +
+
+            "membrokvantoj.",
 
         B:
-
             "Censaj datumoj ne estas bezonataj. " +
 
             "La tutmondaj membrokvantoj de la du " +
@@ -4561,7 +4792,7 @@ function updateMethod() {
 
     };
 
-    $("methodInfo").textContent = descriptions[method];
+    $("methodInfo").textContent = descriptions[selectedMethod];
 
     /*
     Ghisdatigo de la defaultaj valoroj
@@ -6379,12 +6610,12 @@ function calculateA2() {
 
         $("method").value === "A3"
 
-            ? "Metodo A3: rekonstruo de la SVN-modelo (aliaj datumoj)."
+            ? "Metodo A3: adaptita versio de la SVN-modelo kun aliaj datumoj."
 
-            : "Metodo A2: rekonstruo de la SVN-modelo."
+            : "Metodo A2: rekonstruo de la originala SVN-modelo lau la R-programoj."
 
     );
-
+      
     html += "<h3>Uzitaj agordoj</h3>";
 
     const kappaDescriptions = {
